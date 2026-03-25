@@ -1,0 +1,40 @@
+Compiled with problems:
+×
+ERROR in src/components/pages/policy/PolicyPage.tsx:29:35
+TS2345: Argument of type 'IMetaPolicy | undefined' is not assignable to parameter of type 'IResponse<unknown, any> | undefined'.
+  Type 'IMetaPolicy' is missing the following properties from type 'IResponse<unknown, any>': status, message, error_code
+    27 |
+    28 |     const { seo, schema } = useMemo(() => {
+  > 29 |         const meta = getValidData(metaData);
+       |                                   ^^^^^^^^
+    30 |         const schemaRaw = getValidData(schemaData);
+    31 |
+    32 |         const seoConfig = buildSeo({
+ERROR in src/components/pages/policy/PolicyPage.tsx:30:40
+TS2345: Argument of type 'IPolicySchema | undefined' is not assignable to parameter of type 'IResponse<unknown, any> | undefined'.
+  Type 'IPolicySchema' is missing the following properties from type 'IResponse<unknown, any>': status, message, error_code
+    28 |     const { seo, schema } = useMemo(() => {
+    29 |         const meta = getValidData(metaData);
+  > 30 |         const schemaRaw = getValidData(schemaData);
+       |                                        ^^^^^^^^^^
+    31 |
+    32 |         const seoConfig = buildSeo({
+    33 |             meta,
+ERROR in src/components/pages/policy/PolicyPage.tsx:33:13
+TS2322: Type 'unknown' is not assignable to type 'SeoMetaSource | null | undefined'.
+    31 |
+    32 |         const seoConfig = buildSeo({
+  > 33 |             meta,
+       |             ^^^^
+    34 |             defaults: {
+    35 |                 title: policyDetail?.title ? `${policyDetail.title} - Smart Connection` : "Chính sách - Smart Connection",
+    36 |                 description: policyDetail?.shortDesc || "Thông tin chính sách",
+ERROR in src/components/pages/policy/PolicyPage.tsx:43:52
+TS2339: Property 'schema' does not exist on type '{}'.
+    41 |         });
+    42 |
+  > 43 |         const schemaConfig = schemaRaw ? schemaRaw.schema : undefined;
+       |                                                    ^^^^^^
+    44 |
+    45 |         return { seo: seoConfig, schema: schemaConfig };
+    46 |     }, [metaData, schemaData, policyDetail]

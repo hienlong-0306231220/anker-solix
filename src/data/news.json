@@ -1,0 +1,54 @@
+[
+    {
+        "id": 1,
+        "title": "Cà phê Geisha là gì? Nguồn gốc và hương vị đặc trưng",
+        "slug": "ca-phe-geisha-la-gi",
+        "picture": "/assets/latte.jpg",
+        "createdAt": "15 TH3",
+        "updatedAt": "15 TH3",
+        "description": "Cà phê Geisha là một trong những loại cà phê đắt đỏ và được săn đón nhất thế giới hiện nay. Với hương vị độc đáo...",
+        "categoryName": "Kiến thức cà phê",
+        "commentsCount": 0,
+        "author": "Admin",
+        "views": 100
+    },
+    {
+        "id": 2,
+        "title": "Top 10 quán cà phê đẹp nhất tại Đà Lạt bạn nên ghé thăm",
+        "slug": "top-10-quan-ca-phe-dep-da-lat",
+        "picture": "/assets/latte.jpg",
+        "createdAt": "12 TH3",
+        "updatedAt": "12 TH3",
+        "description": "Đà Lạt không chỉ nổi tiếng với khí hậu mát mẻ mà còn là thiên đường của những quán cà phê check-in cực chất...",
+        "categoryName": "Review quán",
+        "commentsCount": 5,
+        "author": "Admin4",
+        "views": 250
+    },
+    {
+        "id": 3,
+        "title": "Cách pha cà phê phin ngon đậm đà chuẩn vị Việt",
+        "slug": "cach-pha-ca-phe-phin-ngon",
+        "picture": "/assets/latte.jpg",
+        "createdAt": "10 TH3",
+        "updatedAt": "10 TH3",
+        "description": "Cà phê phin là nét văn hóa thưởng thức cà phê đặc trưng của người Việt. Tuy nhiên để pha được ly cà phê ngon...",
+        "categoryName": "Pha chế",
+        "commentsCount": 2,
+        "author": "Admin3",
+        "views": 420
+    },
+    {
+        "id": 4,
+        "title": "Robusta và Arabica: Phân biệt hai loại cà phê phổ biến nhất",
+        "slug": "phan-biet-robusta-arabica",
+        "picture": "/assets/latte.jpg",
+        "createdAt": "08 TH3",
+        "updatedAt": "08 TH3",
+        "description": "Robusta và Arabica là hai giống cà phê chiếm phần lớn sản lượng toàn cầu. Vậy chúng khác nhau như thế nào về hương vị...",
+        "categoryName": "Kiến thức cà phê",
+        "commentsCount": 0,
+        "author": "Admin2",
+        "views": 310
+    }
+]

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+}
+
+.yarl__thumbnails_container,
+.yarl__container {
+    background-color: white !important;
+}
+
+.yarl__thumbnails_bottom .yarl__thumbnails_vignette {
+    background: linear-gradient(to right, #ffffff 0, transparent 8% calc(100% - 12%), #ffffff 100%) !important;
+}
+
+.yarl__thumbnails_thumbnail {
+    background: white !important;
+    border-color: rgba(0, 0, 0, .1) !important;
+}
+
+.yarl__thumbnails_thumbnail_active {
+    border-color: #aec6fd !important;
+}
+
+/* Custom Native Select Styles */
+.custom-native-select option {
+    padding: 12px;
+    background-color: #ffffff;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Some browsers might support hover/checked states slightly differently
+.custom-native-select option:checked {
+    background-color: #3a85c9;
+    color: #fff;
+} */
