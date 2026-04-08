@@ -92,7 +92,7 @@ export default function CardProduct({ product }: CardProductProps) {
                     product.priceBase,
                     product.marketPrice,
                   )}
-                  %
+                  
                 </span>
               )}
           </div>

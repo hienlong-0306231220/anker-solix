@@ -12,6 +12,7 @@ import {
   getMetaShop,
   getShopSchema,
   getProductLocation,
+  getCategoryProducts,
 } from "@/services/product.service";
 import type { IShopFilterParams } from "@/interfaces/model/IProduct.interface";
 
@@ -28,11 +29,14 @@ export const productKeys = {
     [...productKeys.all, "shop", params] as const,
   meta: (slug: string) => [...productKeys.all, "meta", slug] as const,
   schema: (slug: string) => [...productKeys.all, "schema", slug] as const,
-  // schema mà và meta cho trang bộ sưu tập
   shopMeta: (slug: string) => [...productKeys.all, "shopMeta", slug] as const,
-  shopSchema: (slug: string) => [...productKeys.all, "shopSchema", slug] as const,
+  shopSchema: (slug: string) =>
+    [...productKeys.all, "shopSchema", slug] as const,
   location: (slug: string, location?: string) =>
-    [...productKeys.all, "location", slug, location ?? "all"] as const
+    [...productKeys.all, "location", slug, location ?? "all"] as const,
+
+  categoryProducts: (brand: string) =>
+    [...productKeys.all, "category-products", brand] as const,
 };
 
 export function useGetMetaShop(slug: string) {
@@ -150,6 +154,22 @@ export function useGetProductLocation(slug: string, locationSlug?: string) {
     queryKey: productKeys.location(slug, locationSlug),
     queryFn: () => getProductLocation(slug, locationSlug),
     enabled: !!slug,
+    staleTime: 30_000,
+    retry: 1,
+  });
+}
+
+export function useGetCategoryProducts(brand: string) {
+  return useQuery({
+    queryKey: productKeys.categoryProducts(brand),
+    queryFn: async () => {
+      const res = await getCategoryProducts(brand);
+
+      if (Array.isArray(res?.data)) return res.data;
+
+      return [];
+    },
+    enabled: !!brand,
     staleTime: 30_000,
     retry: 1,
   });

@@ -3,9 +3,10 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
 
   theme: {
+    
     extend: {
       colors: {
-        primary: "#3a85c9",
+        primary: "#00BEFA",
         text_primary: "#333",
         coffee: {
           0: "#FFF",

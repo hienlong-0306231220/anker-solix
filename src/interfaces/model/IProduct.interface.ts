@@ -324,4 +324,21 @@ export type IProductSchemaResponse = IResponse<IProductSchema>;
 export type IResponseShopMeta = IResponse<IShopMeta>;
 export type IResponseShopSchema = IResponse<IShopSchema>;
 
+export interface ICategoryMenuProduct {
+  id: number;
+  title: string;
+  name?: string;
+  picture?: string | null;
+  friendly_url?: string | null;
+  short_description?: string | null;
+  homepage_url?: string | null;
+}
 
+export interface ICategoryMenuItem {
+  id: number;
+  title: string;
+  friendly_url?: string | null;
+  products: ICategoryMenuProduct[];
+}
+
+export type IResponseCategoryProducts = IResponse<ICategoryMenuItem[]>;

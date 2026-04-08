@@ -2,130 +2,125 @@
 
 import { IFooterItem } from "@/interfaces/model/IFooter.interface"
 import { motion } from "framer-motion"
-import { Check } from "lucide-react"
+import { Check, ChevronRight, Globe, MapPin, Mail, Phone } from "lucide-react"
 import { useGetFooter } from "@/features/footer.feature"
 import Post from "@/components/common/Post"
 import { Link } from "react-router-dom"
 
-
-
-
 const safeLinkTarget = (url: string): "_blank" | "_self" => {
     if (!url) return "_self"
-    if (url.startsWith("http") || url.startsWith("//")) {
-        return "_blank"
-    }
+    if (url.startsWith("http") || url.startsWith("//")) return "_blank"
     return "_self"
 }
 
-// Animation variants
+const isInternalLink = (url?: string | null) => {
+    if (!url) return false
+    return url.startsWith("/") && !url.startsWith("//")
+}
+
 const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
         transition: {
-            staggerChildren: 0.1,
+            staggerChildren: 0.08,
         },
     },
 }
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
         opacity: 1,
         y: 0,
         transition: {
             duration: 0.3,
-
         },
     },
 }
 
-// Sub-components
-function BrandBlock({ items, socialItems }: { items: IFooterItem[]; socialItems?: IFooterItem[] }) {
+function SocialBlock({ items }: { items: IFooterItem[] }) {
+    if (!items?.length) return null
 
     return (
-        <motion.div variants={itemVariants} className="space-y-6 flex flex-col items-center">
-            <div className="flex flex-col items-center w-full space-y-4">
-                {items.map((item) => (
-                    <div key={item.id} className="flex flex-col items-center w-full">
-                        {item.icon ? (
-                            <a
-                                href={item.url || "#"}
-                                className="inline-block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded mb-2"
-                            >
-                                <img src={item.icon || "/placeholder.svg"} alt={item.title || "Logo"} className="h-24 w-auto object-contain" />
-                            </a>
-                        ) : item.url ? (
-                            <a
-                                href={item.url}
-                                className="text-3xl font-bold bg-gradient-to-r from-[#00A870] to-[#2563EB] bg-clip-text text-transparent hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary rounded py-1"
-                            >
-                                {item.title}
-                            </a>
-                        ) : (
-                            <span className="text-3xl font-bold bg-gradient-to-r from-[#00A870] to-[#2563EB] bg-clip-text text-transparent py-1">
-                                {item.title}
-                            </span>
-                        )}
-                        {item.value && (
-                            <div className="w-full flex justify-center !mt-2 min-w-0">
-                                <div className="text-center text-sm sm:text-base break-words max-w-full text-text_primary">
-                                    <Post data={item.value} />
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                ))}
-            </div>
-
-            {socialItems && socialItems.length > 0 && (
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    {socialItems.map((social) => (
-                        <motion.a
-                            key={social.id}
-                            href={social.url || "#"}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={social.title}
-                            whileHover={{ y: -2 }}
-                            transition={{ duration: 0.25 }}
-                            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-text_primary hover:bg-[#3a85c9] hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] focus:ring-offset-2"
-                        >
-                            {social.icon ? (
-                                <img src={social.icon || "/placeholder.svg"} alt="" className="h-5 w-5 object-contain" />
-                            ) : (
-                                <span className="text-sm font-medium">{social.title.charAt(0).toUpperCase()}</span>
-                            )}
-                        </motion.a>
-                    ))}
-                </div>
-            )}
-        </motion.div>
+        <div className="flex flex-wrap items-center gap-3">
+            {items.map((social) => (
+                <motion.a
+                    key={social.id}
+                    href={social.url || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.title}
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white text-black transition hover:border-white/30 hover:bg-white/90"
+                >
+                    {social.icon ? (
+                        <img
+                            src={social.icon || "/placeholder.svg"}
+                            alt={social.title}
+                            className="h-5 w-5 object-contain"
+                        />
+                    ) : (
+                        <span className="text-sm font-semibold">
+                            {social.title.charAt(0).toUpperCase()}
+                        </span>
+                    )}
+                </motion.a>
+            ))}
+        </div>
     )
 }
 
-function LinksBlock({ items, title = "Hỗ Trợ" }: { items: IFooterItem[]; title?: string }) {
+function LinkList({
+    title,
+    items,
+    withCheck = false,
+}: {
+    title: string
+    items: IFooterItem[]
+    withCheck?: boolean
+}) {
+    if (!items?.length) return null
 
     return (
         <motion.div variants={itemVariants}>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-800">{title}</h3>
-            <ul className="space-y-2.5">
+            <h3 className="mb-5 text-lg font-semibold text-white">{title}</h3>
+
+            <ul className="space-y-3.5">
                 {items.map((item) => (
                     <li key={item.id}>
                         {item.url ? (
-                            <motion.a
-                                href={item.url}
-                                target={safeLinkTarget(item.url)}
-                                rel={safeLinkTarget(item.url) === "_blank" ? "noopener noreferrer" : undefined}
-                                whileHover={{ x: 2 }}
-                                transition={{ duration: 0.25 }}
-                                className="text-sm text-text_primary hover:text-[#3a85c9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] rounded" //line-clamp-2
-                            >
-                                {item.title}
-                            </motion.a>
+                            isInternalLink(item.url) ? (
+                                <Link
+                                    to={item.url}
+                                    className="group flex items-start gap-3 text-[15px] leading-6 text-white/70 transition hover:text-white"
+                                >
+                                    {withCheck && (
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-white/50" />
+                                    )}
+                                    <span>{item.title}</span>
+                                </Link>
+                            ) : (
+                                <a
+                                    href={item.url}
+                                    target={safeLinkTarget(item.url)}
+                                    rel={safeLinkTarget(item.url) === "_blank" ? "noopener noreferrer" : undefined}
+                                    className="group flex items-start gap-3 text-[15px] leading-6 text-white/70 transition hover:text-white"
+                                >
+                                    {withCheck && (
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-white/50" />
+                                    )}
+                                    <span>{item.title}</span>
+                                </a>
+                            )
                         ) : (
-                            <span className="text-sm text-text_primary">{item.title}</span> // line-clamp-2
+                            <div className="flex items-start gap-3 text-[15px] leading-6 text-white/70">
+                                {withCheck && (
+                                    <Check className="mt-1 h-4 w-4 shrink-0 text-white/50" />
+                                )}
+                                <span>{item.title}</span>
+                            </div>
                         )}
                     </li>
                 ))}
@@ -135,167 +130,238 @@ function LinksBlock({ items, title = "Hỗ Trợ" }: { items: IFooterItem[]; tit
 }
 
 function ContactBlock({ items }: { items: IFooterItem[] }) {
+    if (!items?.length) return null
 
     return (
         <motion.div variants={itemVariants}>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-800">Liên hệ</h3>
-            <ul className="space-y-3">
-                {items.map((item) => (
-                    <li key={item.id} className="text-sm flex gap-2">
-                        <span className="font-medium text-slate-700 shrink-0">{item.title}:</span>{" "}
-                        {item.url || item.value ? (
-                            <div className="text-text_primary [&_*]:!text-sm [&_p]:!mb-0 [&_p]:!mt-0 [&_a]:text-text_primary [&_a]:hover:text-[#3a85c9] [&_a]:transition-colors">
-                                <Post data={item.value || item.url || ""} />
+            <h3 className="mb-5 text-lg font-semibold text-white">Liên hệ</h3>
+
+            <ul className="space-y-4">
+                {items.map((item, index) => {
+                    const lower = `${item.title || ""} ${item.value || ""} ${item.url || ""}`.toLowerCase()
+
+                    const Icon =
+                        lower.includes("mail") || lower.includes("@")
+                            ? Mail
+                            : lower.includes("phone") || lower.includes("hotline") || lower.includes("093") || lower.includes("09")
+                                ? Phone
+                                : MapPin
+
+                    return (
+                        <li key={item.id ?? index} className="flex items-start gap-3">
+                            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5">
+                                <Icon className="h-4 w-4 text-white/70" />
                             </div>
-                        ) : (
-                            <span className="text-text_primary"></span>
-                        )}
-                    </li>
-                ))}
+
+                            <div className="min-w-0 text-[15px] leading-6 text-white/70 transition-colors group-hover:text-white [&_*]:!text-white/70 [&_*]:!text-[15px] [&_*]:leading-6 [&_p]:m-0 group-hover:[&_*]:!text-white">
+                                {item.url || item.value ? (
+                                    <Post data={item.value || item.url || item.title || ""} />
+                                ) : (
+                                    <span>{item.title}</span>
+                                )}
+                            </div>
+                        </li>
+                    )
+                })}
             </ul>
         </motion.div>
     )
 }
 
-function FeaturesBlock({ items }: { items: IFooterItem[] }) {
+function BrandRow({ items }: { items: IFooterItem[] }) {
+    if (!items?.length) return null
 
     return (
-        <motion.div variants={itemVariants}>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text_primary">Chính sách</h3>
-            <ul className="space-y-2.5">
-                {items.map((item) => (
-                    <Link to={item.url ?? '#'} key={item.id} className="flex items-center gap-2">
-                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#3a85c9]" />
-                        <div>
-                            <span className="text-sm text-text_primary">{item.title}</span>
-                        </div>
-                    </Link>
-                ))}
-            </ul>
-        </motion.div>
-    )
-}
-
-function BlogsPolicyBlock({ items }: { items: IFooterItem[] }) {
-    const displayItems = items.slice(0, 4)
-
-    return (
-        <motion.div variants={itemVariants}>
-            <h3 className="mb-4 text-md uppercase tracking-wider text-text_primary font-bold">Chính sách</h3>
-            <ul className="space-y-2.5">
-                {displayItems.map((item) => (
-                    <li key={item.id}>
-                        <motion.a
-                            href={`/chinh-sach/${item.url}`}
-                            whileHover={{ x: 2 }}
-                            transition={{ duration: 0.25 }}
-                            className="group block focus:outline-none focus:ring-2 focus:ring-primary rounded text-sm text-text_primary hover:text-primary transition-colors"
-                        >{item.title}
-                        </motion.a>
-                    </li>
-                ))}
-            </ul>
-
+        <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 lg:justify-between"
+        >
+            {items.map((item) => (
+                <div key={item.id} className="flex items-center justify-center">
+                    {item.url ? (
+                        <a
+                            href={item.url}
+                            target={safeLinkTarget(item.url)}
+                            rel={safeLinkTarget(item.url) === "_blank" ? "noopener noreferrer" : undefined}
+                            className="opacity-90 transition hover:opacity-100"
+                        >
+                            {item.icon ? (
+                                <img
+                                    src={item.icon || "/placeholder.svg"}
+                                    alt={item.title || "Brand"}
+                                    className="h-8 w-auto max-w-[180px] object-contain"
+                                />
+                            ) : (
+                                <span className="text-xl font-semibold text-white">{item.title}</span>
+                            )}
+                        </a>
+                    ) : item.icon ? (
+                        <img
+                            src={item.icon || "/placeholder.svg"}
+                            alt={item.title || "Brand"}
+                            className="h-8 w-auto max-w-[180px] object-contain opacity-90"
+                        />
+                    ) : (
+                        <span className="text-xl font-semibold text-white">{item.title}</span>
+                    )}
+                </div>
+            ))}
         </motion.div>
     )
 }
 
 function MapBlock({ mapHtml }: { mapHtml: string }) {
-    // Check if it's a safe iframe embed
     const isSafeEmbed = mapHtml.includes("<iframe") && mapHtml.includes("google.com/maps")
 
     if (isSafeEmbed) {
         return (
-            <motion.div variants={itemVariants} className="lg:col-span-2">
-                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text_primary">Bản đồ</h3>
+            <motion.div variants={itemVariants} className="mt-8">
                 <div
-                    className="aspect-video w-full overflow-hidden rounded-lg border border-slate-200"
+                    className="aspect-video overflow-hidden rounded-2xl border border-white/10"
                     dangerouslySetInnerHTML={{ __html: mapHtml }}
                 />
             </motion.div>
         )
     }
 
-    // Fallback to a link button
-    return (
-        <motion.div variants={itemVariants}>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text_primary">Bản đồ</h3>
-            <motion.a
-                href={mapHtml}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -1 }}
-                transition={{ duration: 0.25 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#3a85c9] px-4 py-2 text-sm font-medium text-white hover:bg-[#3a85c9]/90 transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] focus:ring-offset-2"
-            >
-                Xem bản đồ
-            </motion.a>
-        </motion.div>
-    )
+    return null
 }
 
-// Main Footer Component
 export function Footer() {
-    // Call API hook
     const { data: footerData } = useGetFooter()
 
-    // Extract data from response
-    // const data = footerData?.data || {}
+    if (!footerData?.data) return null
 
-    // If data is undefined, we default to undefined properties during destructuring logic below if we didn't use destructuring.
-    // But since we are destructuring, we need a valid object.
-
-    if (!footerData?.data) {
-        return null;
-    }
-
-    const { brand, social, links, contact, features, map, blogsPolicy } = footerData.data
-    // const { brand, social, links, contact, features, map, blogsPolicy } = data
-
-    const hasBrand = brand && brand.length > 0
-    const hasSocial = social && social.length > 0
-    const hasLinks = links && links.length > 0
-    const hasContact = contact && contact.length > 0
-    const hasFeatures = features && features.length > 0
-    const hasMap = !!map
-    const hasBlogsPolicy = blogsPolicy && blogsPolicy.length > 0
+    const {
+        brand = [],
+        social = [],
+        links = [],
+        contact = [],
+        features = [],
+        map,
+        blogsPolicy = [],
+    } = footerData.data
 
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="relative border-t border-slate-200 bg-gradient-to-b from-white to-slate-50/50">
-            {/* Top accent line */}
-            <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#3a85c9]/30 to-transparent" />
-
+        <footer className="border-t border-white/10 bg-black text-white">
             <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-                {/* Top content zone */}
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-50px" }}
-                    className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+                    className="grid grid-cols-1 gap-10 lg:grid-cols-12"
                 >
-                    {hasBrand && <BrandBlock items={brand} socialItems={hasSocial ? social : undefined} />}
+                    <div className="lg:col-span-7">
+                        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-3">
+                            <LinkList title="Thông tin" items={links} />
+                            <LinkList title="Chính sách" items={features} withCheck />
+                            <ContactBlock items={contact} />
+                        </div>
 
-                    {hasFeatures && <FeaturesBlock items={features} />}
+                        {!!blogsPolicy.length && (
+                            <div className="mt-10">
+                                <LinkList title="Hỗ trợ thêm" items={blogsPolicy.slice(0, 6)} />
+                            </div>
+                        )}
 
-                    {hasLinks && <LinksBlock items={links} />}
+                        {/* {!!brand.length && (
+                            <div className="mt-12">
+                                <BrandRow items={brand} />
+                            </div>
+                        )} */}
+                        <img
+                            src="/images/logo.png"
+                            alt="logo"
+                            width={190}
+                            height={48}
+                            className="h-18 w-auto xl:h-20"
+                        />
+                    </div>
 
-                    {hasContact && <ContactBlock items={contact} />}
+                    <div className="lg:col-span-5 lg:pl-10">
+                        <motion.div
+                            variants={itemVariants}
+                            className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+                        >
+                            <div className="mb-6 flex items-center gap-2 text-sm text-white/80">
+                                <Globe className="h-4 w-4" />
+                                <span>United States / English</span>
+                            </div>
 
-                    {hasBlogsPolicy && <BlogsPolicyBlock items={blogsPolicy} />}
+                            <h3 className="max-w-[320px] text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
+                                Get an Exclusive 20% Off Your First Purchase
+                            </h3>
 
-                    {hasMap && <MapBlock mapHtml={map} />}
+                            <form onSubmit={(e) => e.preventDefault()} className="mt-8">
+                                <div className="flex h-16 items-center overflow-hidden rounded-full border border-white/20 bg-transparent">
+                                    <input
+                                        type="email"
+                                        placeholder="Email"
+                                        className="h-full flex-1 bg-transparent px-6 text-base text-white placeholder:text-white/45 focus:outline-none"
+                                    />
+                                    <button
+                                        type="submit"
+                                        aria-label="Subscribe"
+                                        className="mr-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black transition hover:scale-105"
+                                    >
+                                        <ChevronRight className="h-5 w-5" />
+                                    </button>
+                                </div>
+                            </form>
+
+                            <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-white/65">
+                                <input
+                                    type="checkbox"
+                                    className="mt-1 h-4 w-4 rounded border-white/30 bg-transparent accent-white"
+                                />
+                                <span>
+                                    I agree to the{" "}
+                                    <span className="underline underline-offset-2">Terms of Use</span>{" "}
+                                    and{" "}
+                                    <span className="underline underline-offset-2">Privacy Policy</span>.
+                                </span>
+                            </label>
+
+                            {!!social.length && (
+                                <div className="mt-8">
+                                    <SocialBlock items={social} />
+                                </div>
+                            )}
+
+                            {map && <MapBlock mapHtml={map} />}
+                        </motion.div>
+                    </div>
                 </motion.div>
-            </div>
 
-            {/* Bottom bar */}
-            <div className="border-t border-slate-200 bg-gray-100/80">
-                <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col items-center justify-center text-center">
-                        {/* <p className="text-sm mb-2 text-text-primary">EcoFlow - Năng lượng sạch, Tương lai xanh</p> */}
-                        <p className="text-sm text-text-primary">© {currentYear}-Bản quyền thuộc về smartconnection.com.vn</p>
+                <div className="my-10 h-px w-full bg-white/10" />
+
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <p className="text-sm text-white/55">
+                        © {currentYear} - Bản quyền thuộc về smartconnection.com.vn
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/55">
+                        <a href="#" className="transition hover:text-white">
+                            About Us
+                        </a>
+                        <a href="#" className="transition hover:text-white">
+                            Shipping Policy
+                        </a>
+                        <a href="#" className="transition hover:text-white">
+                            Refund Policy
+                        </a>
+                        <a href="#" className="transition hover:text-white">
+                            Privacy Notice
+                        </a>
+                        <a href="#" className="transition hover:text-white">
+                            Terms of Service
+                        </a>
+                        <a href="#" className="transition hover:text-white">
+                            Cookie Notice
+                        </a>
                     </div>
                 </div>
             </div>
