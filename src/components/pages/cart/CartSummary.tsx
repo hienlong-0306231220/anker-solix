@@ -77,7 +77,7 @@ export function CartSummary({
                                                 <span className="text-xs text-text_primary">
                                                     Số lượng: {item.quantity}
                                                 </span>
-                                                <span className="text-sm font-medium text-[#3a85c9]">
+                                                <span className="text-sm font-medium text-[#00befa]">
                                                     {formatPrice(item.totalPrice)}
                                                 </span>
                                             </div>

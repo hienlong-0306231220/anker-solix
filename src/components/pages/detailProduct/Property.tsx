@@ -11,7 +11,7 @@ export default function Properties() {
 
   if (!validData || !validData.properties || validData.properties.length === 0) {
     return (
-      <div className="overflow-hidden p-12">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-12">
         <div className="flex flex-col items-center justify-center text-center">
           <div className="rounded-full bg-primary/10 p-4 mb-4">
             <FileQuestion className="h-12 w-12 text-primary" />
@@ -28,18 +28,18 @@ export default function Properties() {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-gray-100">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
       <table className="w-full">
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-slate-100">
           {validData?.properties?.map((spec, idx) => (
             <tr
               key={idx}
-              className={idx % 2 === 0 ? "bg-gray-50/50" : "bg-white"}
+              className={idx % 2 === 0 ? "bg-slate-50/60" : "bg-white"}
             >
-              <td className="px-6 py-4 text-sm font-medium text-gray-500 w-1/3">
+              <td className="w-1/3 px-6 py-4 align-top text-sm font-semibold text-slate-500">
                 {spec.title}
               </td>
-              <td className="px-6 py-4 text-sm text-gray-900">
+              <td className="px-6 py-4 text-sm leading-6 text-slate-900">
                 {spec.description}
               </td>
             </tr>

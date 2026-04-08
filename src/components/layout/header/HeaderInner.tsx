@@ -10,7 +10,7 @@ import { IMenuItem } from "@/interfaces/model/IMenu.interface";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
 import { useCartStore } from "@/stores/useCart.store";
-import { Heart, Menu, ShieldCheck, ShoppingCart, X } from "lucide-react";
+import { Heart, Menu, ShieldCheck, X } from "lucide-react";
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { useAuthLogout } from "@/features/auth.feature";
@@ -262,21 +262,15 @@ export const HeaderInner = memo(function HeaderInner({
               )}
             </Link>
 
-            <Link
-              to="/gio-hang"
+            <RenderCartTooltip
+              data={cartItems}
+              iconColor={iconColor}
+              iconSize={24}
               className={cn(
-                "relative transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-1",
+                "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm",
                 iconClass,
               )}
-              aria-label="Giỏ hàng"
-            >
-              <ShoppingCart size={24} />
-              {cartItems?.items.length > 0 && (
-                <span className="absolute -top-1 -right-1 inline-flex items-center justify-center rounded-full bg-primary text-white text-[11px] font-semibold px-1.5 min-w-[18px] h-[18px] leading-none">
-                  {cartItems.items.length > 99 ? "99+" : cartItems.items.length}
-                </span>
-              )}
-            </Link>
+            />
 
             {/* {isAuthenticated ? (
               <Button

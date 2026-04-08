@@ -46,27 +46,46 @@ function AccountPage() {
   );
 
   return (
-    <div>
+    <div className="bg-slate-50/60">
       <SeoMeta {...seo} />
-      <div className="max-w-6xl mx-auto px-4 py-12 space-y-6 md:my-5">
-        {/* Welcome Section */}
-        <div className="rounded-lg border bg-white p-6 shadow-sm space-y-3">
-          <p className="text-sm font-medium text-primary uppercase tracking-wide">
-            Tài khoản
-          </p>
-          <h1 className="text-2xl font-semibold text-gray-900">
-            Xin chào, {user?.fullName || user?.username || "khách"}!
-          </h1>
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:py-12 md:my-5">
+        <main className="space-y-6">
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                    Tài khoản
+                  </p>
+                  <h1 className="mt-1 text-2xl font-semibold text-slate-900">
+                    Xin chào, {user?.fullName || user?.username || "khách"}!
+                  </h1>
+                </div>
+              </div>
 
-          <div className="pt-2">
-            <Button variant="outline" onClick={() => logout()} className="text-white bg-primary border-primary hover:bg-transparent hover:text-primary/80">
-              Đăng xuất
-            </Button>
-          </div>
-        </div>
+              <Button
+                variant="outline"
+                onClick={() => logout()}
+                className="w-full border-primary bg-primary text-white hover:bg-white hover:text-primary sm:w-auto"
+              >
+                Đăng xuất
+              </Button>
+            </div>
+          </section>
 
-        {/* Profile Form Section */}
-        <ProfileForm />
+          <section>
+            <div className="mb-5 px-1">
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+                Thông tin cá nhân
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Cập nhật thông tin cá nhân.
+              </p>
+            </div>
+
+            <ProfileForm />
+          </section>
+        </main>
       </div>
     </div>
   );

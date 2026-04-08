@@ -54,9 +54,9 @@ function UserTooltip({ user, logout, iconColor = "currentColor" }: UserTooltipPr
             <TooltipTrigger asChild>
                 <div
                     aria-label="Tài khoản"
-                    className="relative rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="relative rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                    <div className="flex items-center justify-center font-semibold text-white transition-colors rounded-full text-md bg-primary w-9 h-9 hover:bg-blue-600">
+                    <div className="flex items-center justify-center font-semibold text-white transition-colors rounded-full text-md bg-primary w-9 h-9 hover:bg-primary/90">
                         {getInitials(user.fullName)}
                     </div>
                 </div>

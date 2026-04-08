@@ -90,7 +90,7 @@ function BrandBlock({ items, socialItems }: { items: IFooterItem[]; socialItems?
                             aria-label={social.title}
                             whileHover={{ y: -2 }}
                             transition={{ duration: 0.25 }}
-                            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-text_primary hover:bg-[#3a85c9] hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] focus:ring-offset-2"
+                            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-text_primary hover:bg-primary hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         >
                             {social.icon ? (
                                 <img src={social.icon || "/placeholder.svg"} alt="" className="h-5 w-5 object-contain" />
@@ -120,7 +120,7 @@ function LinksBlock({ items, title = "Hỗ Trợ" }: { items: IFooterItem[]; tit
                                 rel={safeLinkTarget(item.url) === "_blank" ? "noopener noreferrer" : undefined}
                                 whileHover={{ x: 2 }}
                                 transition={{ duration: 0.25 }}
-                                className="text-sm text-text_primary hover:text-[#3a85c9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] rounded" //line-clamp-2
+                                className="text-sm text-text_primary hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded" //line-clamp-2
                             >
                                 {item.title}
                             </motion.a>
@@ -144,7 +144,7 @@ function ContactBlock({ items }: { items: IFooterItem[] }) {
                     <li key={item.id} className="text-sm flex gap-2">
                         <span className="font-medium text-slate-700 shrink-0">{item.title}:</span>{" "}
                         {item.url || item.value ? (
-                            <div className="text-text_primary [&_*]:!text-sm [&_p]:!mb-0 [&_p]:!mt-0 [&_a]:text-text_primary [&_a]:hover:text-[#3a85c9] [&_a]:transition-colors">
+                            <div className="text-text_primary [&_*]:!text-sm [&_p]:!mb-0 [&_p]:!mt-0 [&_a]:text-text_primary [&_a]:hover:text-primary [&_a]:transition-colors">
                                 <Post data={item.value || item.url || ""} />
                             </div>
                         ) : (
@@ -165,7 +165,7 @@ function FeaturesBlock({ items }: { items: IFooterItem[] }) {
             <ul className="space-y-2.5">
                 {items.map((item) => (
                     <Link to={item.url ?? '#'} key={item.id} className="flex items-center gap-2">
-                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#3a85c9]" />
+                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
                         <div>
                             <span className="text-sm text-text_primary">{item.title}</span>
                         </div>
@@ -226,7 +226,7 @@ function MapBlock({ mapHtml }: { mapHtml: string }) {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1 }}
                 transition={{ duration: 0.25 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#3a85c9] px-4 py-2 text-sm font-medium text-white hover:bg-[#3a85c9]/90 transition-colors focus:outline-none focus:ring-2 focus:ring-[#3a85c9] focus:ring-offset-2"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             >
                 Xem bản đồ
             </motion.a>
@@ -265,7 +265,7 @@ export function Footer() {
     return (
         <footer className="relative border-t border-slate-200 bg-gradient-to-b from-white to-slate-50/50">
             {/* Top accent line */}
-            <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#3a85c9]/30 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
             <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 {/* Top content zone */}

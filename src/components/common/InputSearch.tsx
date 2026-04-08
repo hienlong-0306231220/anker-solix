@@ -25,7 +25,7 @@ export default function InputSearch({ isTransparent = true, className, onResultC
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-  const PRIMARY = "#3a85c9";
+  const PRIMARY = "#00befa";
 
   useEffect(() => {
     const timeoutId = window.setTimeout(

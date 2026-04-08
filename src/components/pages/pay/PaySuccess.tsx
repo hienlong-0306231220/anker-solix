@@ -50,7 +50,7 @@ export default function PaySuccess({
 
         <div className="bg-gray-50 rounded-xl p-4 space-y-2 text-center">
           <p className="text-sm text-gray-500">Mã đơn hàng</p>
-          <p className="text-2xl font-bold text-[#3a85c9]">
+          <p className="text-2xl font-bold text-[#00befa]">
             #{data.orderId}
           </p>
           <Separator className="my-3" />
@@ -65,7 +65,7 @@ export default function PaySuccess({
             Về trang chủ
           </Button>
           <Button
-            className="flex-1 bg-[#3a85c9] hover:bg-[#3a85c9]/90"
+            className="flex-1 bg-[#00befa] hover:bg-[#00befa]/90"
             onClick={onNavigateOrder}
           >
             Xem đơn hàng

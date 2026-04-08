@@ -43,9 +43,9 @@ export default function Gallery({ data }: { data: IProduct }) {
   // Nếu không có ảnh nào
   if (allImages.length === 0) {
     return (
-      <div className="h-fit lg:sticky lg:top-1">
-        <div className="space-y-2">
-          <div className="relative overflow-hidden rounded-lg bg-gray-100 shadow-sm">
+      <div className="h-fit">
+        <div className="space-y-3">
+          <div className="relative overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-slate-200">
             <div className="aspect-square w-full flex items-center justify-center text-gray-400">
               <span>Không có hình ảnh</span>
             </div>
@@ -57,11 +57,11 @@ export default function Gallery({ data }: { data: IProduct }) {
 
   return (
     <>
-      <div className="h-fit lg:sticky lg:top-1">
-        <div className="space-y-2">
+      <div className="h-fit">
+        <div className="space-y-3">
           {/* Main Image */}
           <div
-            className="relative overflow-hidden rounded-lg bg-white shadow-sm cursor-zoom-in"
+            className="relative cursor-zoom-in overflow-hidden rounded-xl bg-slate-50 shadow-sm ring-1 ring-slate-200"
             onClick={() =>
               handleImageClick(
                 allImages.findIndex((img) => img.src === selectedImage),
@@ -78,13 +78,13 @@ export default function Gallery({ data }: { data: IProduct }) {
 
           {/* Thumbnails */}
           {allImages.length > 1 && (
-            <div className="flex gap-2 p-1 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+            <div className="flex gap-2 overflow-x-auto pb-2 pt-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
               {allImages.map((img, index) => (
                 <div
                   key={`${img.src}-${index}`}
                   onClick={() => handleThumbnailClick(img.src, index)}
-                  className={`relative flex-shrink-0 overflow-hidden cursor-pointer rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${selectedImage === img.src
-                    ? "ring-2 ring-primary ring-offset-2 scale-95"
+                  className={`relative flex-shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${selectedImage === img.src
+                    ? "scale-95 ring-2 ring-primary ring-offset-2"
                     : "ring-1 ring-gray-200 hover:ring-primary/50 hover:scale-105"
                     }`}
                   aria-label={`Xem ảnh ${index + 1} của ${data.name}`}

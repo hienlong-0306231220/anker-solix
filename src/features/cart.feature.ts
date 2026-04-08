@@ -85,7 +85,7 @@ export function useUpdateCart() {
     onSuccess: (response, variables) => {
       if (response.data && response.data.length > 0) {
         response.data.forEach((item) => {
-          updateQuantity(item.id, item.quantity);
+          updateQuantity(item.id, item.quantity, item.totalPrice);
         });
       } else {
         variables.items.forEach((item) => {

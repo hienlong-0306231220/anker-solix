@@ -14,7 +14,7 @@ const PageLoader = () => {
                 className="absolute inset-0"
                 style={{
                     background:
-                        "linear-gradient(135deg, rgba(58, 133, 201, 0.08) 0%, rgba(147, 197, 253, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)",
+                        "linear-gradient(135deg, rgba(0, 190, 250, 0.08) 0%, rgba(125, 211, 252, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)",
                 }}
             />
 
@@ -28,8 +28,8 @@ const PageLoader = () => {
                             left: `${Math.random() * 100}%`,
                             top: `${Math.random() * 100}%`,
                             background:
-                                "radial-gradient(circle at 30% 30%, #3a85c9, #5da3db 60%)",
-                            boxShadow: "0 0 12px 2px rgba(58, 133, 201, 0.15)",
+                                "radial-gradient(circle at 30% 30%, #00befa, #7dd3fc 60%)",
+                            boxShadow: "0 0 12px 2px rgba(0, 190, 250, 0.15)",
                         }}
                         animate={{
                             x: [0, Math.random() * 100 - 50],
@@ -54,8 +54,8 @@ const PageLoader = () => {
                     <motion.div
                         className="w-24 h-24 rounded-full"
                         style={{
-                            border: "4px solid rgba(58, 133, 201, 0.15)",
-                            borderTopColor: "#3a85c9",
+                            border: "4px solid rgba(0, 190, 250, 0.15)",
+                            borderTopColor: "#00befa",
                         }}
                         animate={{ rotate: 360 }}
                         transition={{
@@ -69,8 +69,8 @@ const PageLoader = () => {
                     <motion.div
                         className="absolute inset-2 rounded-full"
                         style={{
-                            border: "3px solid rgba(93, 163, 219, 0.2)",
-                            borderBottomColor: "#5da3db",
+                            border: "3px solid rgba(125, 211, 252, 0.2)",
+                            borderBottomColor: "#7dd3fc",
                         }}
                         animate={{ rotate: -360 }}
                         transition={{
@@ -97,8 +97,8 @@ const PageLoader = () => {
                             className="w-6 h-6 rounded-full"
                             style={{
                                 background:
-                                    "radial-gradient(circle at 30% 30%, #3a85c9, #5da3db)",
-                                boxShadow: "0 0 20px rgba(58, 133, 201, 0.5)",
+                                    "radial-gradient(circle at 30% 30%, #00befa, #7dd3fc)",
+                                boxShadow: "0 0 20px rgba(0, 190, 250, 0.5)",
                             }}
                         />
                     </motion.div>
@@ -140,15 +140,15 @@ const PageLoader = () => {
                     transition={{ delay: 0.5, duration: 0.5 }}
                     className="mt-8 w-64 h-1.5 rounded-full overflow-hidden"
                     style={{
-                        background: "rgba(58, 133, 201, 0.15)",
+                        background: "rgba(0, 190, 250, 0.15)",
                     }}
                 >
                     <motion.div
                         className="h-full rounded-full"
                         style={{
                             background:
-                                "linear-gradient(90deg, #3a85c9 0%, #5da3db 50%, #7dd3fc 100%)",
-                            boxShadow: "0 0 12px rgba(58, 133, 201, 0.4)",
+                                "linear-gradient(90deg, #00befa 0%, #7dd3fc 50%, #bae6fd 100%)",
+                            boxShadow: "0 0 12px rgba(0, 190, 250, 0.4)",
                         }}
                         animate={{
                             x: ["-100%", "100%"],
@@ -168,7 +168,7 @@ const PageLoader = () => {
                             key={i}
                             className="w-2.5 h-2.5 rounded-full"
                             style={{
-                                background: "#3a85c9",
+                                background: "#00befa",
                             }}
                             animate={{
                                 scale: [1, 1.4, 1],
@@ -188,7 +188,7 @@ const PageLoader = () => {
             <motion.div
                 className="absolute top-20 left-10 w-20 h-20 rounded-full"
                 style={{
-                    border: "2px solid rgba(58, 133, 201, 0.2)",
+                    border: "2px solid rgba(0, 190, 250, 0.2)",
                     background:
                         "radial-gradient(circle at 60% 40%, rgba(147, 197, 253, 0.25), transparent 70%)",
                 }}
@@ -202,7 +202,7 @@ const PageLoader = () => {
             <motion.div
                 className="absolute bottom-20 right-10 w-16 h-16 rounded-lg"
                 style={{
-                    background: "rgba(58, 133, 201, 0.15)",
+                    background: "rgba(0, 190, 250, 0.15)",
                 }}
                 animate={{ rotate: [0, 180, 360], y: [0, -16, 0] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
@@ -225,7 +225,7 @@ const PageLoader = () => {
                 className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full pointer-events-none"
                 style={{
                     background:
-                        "radial-gradient(circle, rgba(58, 133, 201, 0.08) 0%, transparent 70%)",
+                        "radial-gradient(circle, rgba(0, 190, 250, 0.08) 0%, transparent 70%)",
                     transform: "translate(-50%, -50%)",
                 }}
                 animate={{

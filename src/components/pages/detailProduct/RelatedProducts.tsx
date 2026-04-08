@@ -15,13 +15,11 @@ export default function RelatedProducts() {
   return (
     <>
       {isValid && isValid.length > 0 && (
-        <div className="mt-12">
-          <h2 className="mb-6 text-xl font-bold text-gray-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <h2 className="mb-4 text-xl font-bold text-gray-900 sm:mb-5">
             Sản phẩm liên quan
           </h2>
-          <div className=" ">
-            {/* Map products here */}
-
+          <div>
             <Swiper
               loop
               spaceBetween={16}
@@ -34,7 +32,7 @@ export default function RelatedProducts() {
               }}
               pagination={{ clickable: true }}
               modules={[Autoplay, Pagination, Navigation]}
-              className="!pb-10 !pt-4"
+              className="!pb-10 !pt-2"
               autoplay={{ delay: 5000, disableOnInteraction: false }}
             >
               {isValid.map((item) => (
@@ -44,7 +42,7 @@ export default function RelatedProducts() {
               ))}
             </Swiper>
           </div>
-        </div>
+        </section>
       )}
     </>
   );

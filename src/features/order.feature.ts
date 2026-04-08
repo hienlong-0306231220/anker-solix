@@ -75,7 +75,6 @@ export function useGetOrder(id: string) {
  * Checkout đơn hàng (thanh toán và hoàn tất)
  */
 export function useCheckoutOrder(orderId: number) {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -89,9 +88,6 @@ export function useCheckoutOrder(orderId: number) {
 
         // Invalidate cart queries để làm mới giỏ hàng sau khi checkout
         queryClient.invalidateQueries({ queryKey: ["cart"] });
-
-
-        navigate(`/gio-hang`);
       } else {
         toast.error(response.message ?? "Đặt hàng thất bại", {
           position: "top-center",

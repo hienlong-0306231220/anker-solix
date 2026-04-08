@@ -41,6 +41,19 @@ html {
 
 /* Some browsers might support hover/checked states slightly differently
 .custom-native-select option:checked {
-    background-color: #3a85c9;
+    background-color: #00befa;
     color: #fff;
 } */
+
+/* Hide native password reveal icons so only custom toggle icon is visible */
+.hide-native-password-toggle::-ms-reveal,
+.hide-native-password-toggle::-ms-clear {
+    display: none;
+}
+
+.hide-native-password-toggle::-webkit-credentials-auto-fill-button,
+.hide-native-password-toggle::-webkit-strong-password-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}
