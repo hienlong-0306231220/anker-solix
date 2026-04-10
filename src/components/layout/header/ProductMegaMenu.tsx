@@ -127,7 +127,7 @@ function formatPrice(value: number) {
 
 export default function ProductMegaMenu({
   open,
-  brand = "ecoflow",
+  brand,
   brands = [],
   onHoverBrand,
   onClose,
@@ -135,7 +135,7 @@ export default function ProductMegaMenu({
   const { data, isLoading } = useQuery({
     queryKey: ["category-products", brand],
     queryFn: async () => {
-      const res = await productService.getCategoryProducts(brand);
+      const res = await productService.getCategoryProducts(brand!);
       return normalizeCategoryProducts(res);
     },
     enabled: !!brand && open,
@@ -174,7 +174,7 @@ export default function ProductMegaMenu({
 
   return (
     <div
-      className="fixed left-0 top-[140px] z-[900] w-full border-t border-black/10 bg-[#f3f3f3] shadow-[0_18px_60px_rgba(0,0,0,0.12)]"
+      className="fixed left-0 top-[92px] z-[900] w-full border-t border-black/10 bg-[#f3f3f3] shadow-[0_18px_60px_rgba(0,0,0,0.12)]"
       onMouseLeave={onClose}
     >
       <div className="mx-auto max-w-[1600px]">

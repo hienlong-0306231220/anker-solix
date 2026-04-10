@@ -267,18 +267,6 @@ export function Footer() {
                             </div>
                         )}
 
-                        {/* {!!brand.length && (
-                            <div className="mt-12">
-                                <BrandRow items={brand} />
-                            </div>
-                        )} */}
-                        <img
-                            src="/images/logo.png"
-                            alt="logo"
-                            width={190}
-                            height={48}
-                            className="h-18 w-auto xl:h-20"
-                        />
                     </div>
 
                     <div className="lg:col-span-5 lg:pl-10">
@@ -286,14 +274,18 @@ export function Footer() {
                             variants={itemVariants}
                             className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
                         >
-                            <div className="mb-6 flex items-center gap-2 text-sm text-white/80">
-                                <Globe className="h-4 w-4" />
-                                <span>United States / English</span>
+                            {/* {!!brand.length && (
+                            <div className="mt-12">
+                                <BrandRow items={brand} />
                             </div>
-
-                            <h3 className="max-w-[320px] text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
-                                Get an Exclusive 20% Off Your First Purchase
-                            </h3>
+                        )} */}
+                            <img
+                                src="/images/logo.png"
+                                alt="logo"
+                                width={190}
+                                height={48}
+                                className="mx-auto h-20 w-auto xl:h-22"
+                            />
 
                             <form onSubmit={(e) => e.preventDefault()} className="mt-8">
                                 <div className="flex h-16 items-center overflow-hidden rounded-full border border-white/20 bg-transparent">
@@ -310,23 +302,11 @@ export function Footer() {
                                         <ChevronRight className="h-5 w-5" />
                                     </button>
                                 </div>
+
                             </form>
 
-                            <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-white/65">
-                                <input
-                                    type="checkbox"
-                                    className="mt-1 h-4 w-4 rounded border-white/30 bg-transparent accent-white"
-                                />
-                                <span>
-                                    I agree to the{" "}
-                                    <span className="underline underline-offset-2">Terms of Use</span>{" "}
-                                    and{" "}
-                                    <span className="underline underline-offset-2">Privacy Policy</span>.
-                                </span>
-                            </label>
-
                             {!!social.length && (
-                                <div className="mt-8">
+                                <div className="mt-8 flex justify-center">
                                     <SocialBlock items={social} />
                                 </div>
                             )}

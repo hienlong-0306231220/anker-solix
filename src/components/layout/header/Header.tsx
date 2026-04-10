@@ -6,7 +6,7 @@ import { useHeaderScrollMotion } from "@/hooks/useHeaderScrollMotion";
 
 import { useGetMenu } from "@/features/menu.feature";
 import { HeaderInner } from "@/components/layout/header/HeaderInner";
-import BrandStrip from "@/components/layout/header/BrandStrip";
+
 import PromoStrip from "@/components/layout/header/PromoStrip";
 import { fetcher } from "@/helpers/fetcher.helper";
 
@@ -99,15 +99,15 @@ function normalizeCategoryProducts(raw: any): IMenuCategory[] {
     url: cat?.url ?? cat?.friendly_url ?? null,
     products: Array.isArray(cat?.products)
       ? cat.products.map((p: any) => ({
-          id: Number(p?.id ?? 0),
-          name: p?.name ?? p?.title ?? "",
-          picture: p?.picture ?? p?.image ?? null,
-          url: p?.url ?? p?.friendly_url ?? null,
-          priceBase: Number(p?.priceBase ?? p?.base_price ?? 0),
-          marketPrice: Number(p?.marketPrice ?? p?.market_price ?? 0),
-        }))
+        id: Number(p?.id ?? 0),
+        name: p?.name ?? p?.title ?? "",
+        picture: p?.picture ?? p?.image ?? null,
+        url: p?.url ?? p?.friendly_url ?? null,
+        priceBase: Number(p?.priceBase ?? p?.base_price ?? 0),
+        marketPrice: Number(p?.marketPrice ?? p?.market_price ?? 0),
+      }))
       : Array.isArray(cat?.items)
-      ? cat.items.map((p: any) => ({
+        ? cat.items.map((p: any) => ({
           id: Number(p?.id ?? 0),
           name: p?.name ?? p?.title ?? "",
           picture: p?.picture ?? p?.image ?? null,
@@ -115,13 +115,8 @@ function normalizeCategoryProducts(raw: any): IMenuCategory[] {
           priceBase: Number(p?.priceBase ?? p?.base_price ?? 0),
           marketPrice: Number(p?.marketPrice ?? p?.market_price ?? 0),
         }))
-      : [],
+        : [],
   }));
-}
-
-function formatPrice(value: number) {
-  if (!value || Number.isNaN(value)) return "";
-  return `${new Intl.NumberFormat("vi-VN").format(value)}₫`;
 }
 
 export default function Header() {
@@ -132,6 +127,8 @@ export default function Header() {
   const [brandCategories, setBrandCategories] = useState<IMenuCategory[]>([]);
   const [activeCategoryId, setActiveCategoryId] = useState<number | null>(null);
   const [mobileMegaLoading, setMobileMegaLoading] = useState(false);
+  const [openBrandSlug, setOpenBrandSlug] = useState<string | null>(null);
+  const [openCategoryId, setOpenCategoryId] = useState<number | null>(null);
 
   const location = useLocation();
   const isHome = location.pathname === "/";
@@ -144,8 +141,10 @@ export default function Header() {
     setMobileMenuOpen(false);
     setOpenMenuId(null);
     setActiveBrand(null);
+    setOpenBrandSlug(null);
     setBrandCategories([]);
     setActiveCategoryId(null);
+    setOpenCategoryId(null);
     setMobileMegaLoading(false);
   }, []);
 
@@ -154,13 +153,8 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-    setOpenMenuId(null);
-    setActiveBrand(null);
-    setBrandCategories([]);
-    setActiveCategoryId(null);
-    setMobileMegaLoading(false);
-  }, [location.key]);
+    handleCloseMobileMenu();
+  }, [location.key, handleCloseMobileMenu]);
 
   const logoStyle = useMemo(() => ({ filter: "none" }), []);
 
@@ -169,11 +163,7 @@ export default function Header() {
       const el = e.target as HTMLElement;
       const anchor = el.closest("a");
       if (!anchor) return;
-
-      const href = anchor.getAttribute("href") || "";
-      if (href.startsWith("/san-pham/")) {
-        handleCloseMobileMenu();
-      }
+      handleCloseMobileMenu();
     },
     [handleCloseMobileMenu]
   );
@@ -183,6 +173,7 @@ export default function Header() {
       setMobileMegaLoading(true);
       setBrandCategories([]);
       setActiveCategoryId(null);
+      setOpenCategoryId(null);
 
       const res = await fetcher<any>(
         `product/category-products?slug_brand=${slugBrand}`
@@ -190,23 +181,17 @@ export default function Header() {
 
       const normalized = normalizeCategoryProducts(res);
       setBrandCategories(normalized);
-      setActiveCategoryId(normalized[0]?.id ?? null);
+      setActiveCategoryId(null);
+      setOpenCategoryId(null);
     } catch (error) {
       console.error("Lỗi load category-products:", error);
       setBrandCategories([]);
       setActiveCategoryId(null);
+      setOpenCategoryId(null);
     } finally {
       setMobileMegaLoading(false);
     }
   }, []);
-
-  const activeCategory = useMemo(() => {
-    return (
-      brandCategories.find((item) => item.id === activeCategoryId) ||
-      brandCategories[0] ||
-      null
-    );
-  }, [brandCategories, activeCategoryId]);
 
   return (
     <>
@@ -214,23 +199,24 @@ export default function Header() {
         className="fixed left-0 top-0 z-[1000] w-full"
         style={headerStyles}
       >
-        <BrandStrip />
-        <PromoStrip />
-        <HeaderInner
-          isTransparent={isTransparent}
-          mobileMenuOpen={mobileMenuOpen}
-          onToggleMobileMenu={handleToggleMobileMenu}
-          onCloseMobileMenu={handleCloseMobileMenu}
-          menuItems={menuData?.data}
-          logoStyle={logoStyle}
-        />
+        {!mobileMenuOpen && <PromoStrip />}
+        {!mobileMenuOpen && (
+          <HeaderInner
+            isTransparent={isTransparent}
+            mobileMenuOpen={mobileMenuOpen}
+            onToggleMobileMenu={handleToggleMobileMenu}
+            onCloseMobileMenu={handleCloseMobileMenu}
+            menuItems={menuData?.data}
+            logoStyle={logoStyle}
+          />
+        )}
       </motion.header>
 
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             key="mobile-menu-wrapper"
-            className="fixed inset-0 z-[110] desktop:hidden"
+            className="fixed inset-0 z-[1100] desktop:hidden"
             initial={{ opacity: 0, pointerEvents: "none" }}
             animate={{ opacity: 1, pointerEvents: "auto" }}
             exit={{ opacity: 0, pointerEvents: "none" }}
@@ -246,243 +232,253 @@ export default function Header() {
             />
 
             <motion.aside
-              className="absolute left-0 top-0 z-[120] h-full w-[350px] overflow-y-auto bg-white shadow-2xl overscroll-contain"
-              initial={{ x: "-100%" }}
+              className="absolute right-0 top-0 z-[1200] h-[100dvh] w-[88vw] max-w-[395px] overflow-y-auto bg-[#f8f8f8] shadow-2xl overscroll-contain"
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
+              exit={{ x: "100%" }}
               transition={{ duration: 0.25, ease: "easeOut" }}
             >
-              <div className="flex h-full flex-col">
-                <div className="flex items-center justify-between border-b border-gray-100 p-4">
-                  <img
-                    src="/images/logo.png"
-                    alt="Logo"
-                    className="h-10 w-auto"
-                  />
+              <div className="flex min-h-full flex-col">
+                <div className="flex items-center justify-between border-b border-[#d9d9d9] bg-white px-5 py-4">
+                  <h2 className="text-[22px] font-semibold text-[#111111]">
+                    Danh mục sản phẩm
+                  </h2>
+
                   <button
                     type="button"
                     onClick={handleCloseMobileMenu}
-                    className="p-2 text-gray-500 transition-colors hover:text-red-500"
+                    className="inline-flex h-9 w-9 items-center justify-center"
                   >
                     <X size={24} />
                   </button>
                 </div>
 
                 <nav
-                  className="flex flex-col gap-2 p-4"
+                  className="bg-[#f8f8f8]"
                   onClickCapture={handleNavClickCapture}
                 >
-                  {menuData?.data?.map((item: IMenuItem) => {
-                    const hasChildren =
-                      Array.isArray(item.children) && item.children.length > 0;
-                    const isDistributor = isDistributorMenuItem(item);
-                    const isOpen = openMenuId === item.id;
+                  {menuData?.data
+                    ?.filter((item: IMenuItem) => item.label !== "Tuyển dụng")
+                    .map((item: IMenuItem) => {
+                      const itemPath = item.link || "";
+                      const hasPath = !!String(itemPath).trim();
+                      const hasChildren =
+                        Array.isArray(item.children) && item.children.length > 0;
+                      const isDistributor = isDistributorMenuItem(item);
+                      const isOpen = openMenuId === item.id;
 
-                    return (
-                      <div
-                        key={item.id}
-                        className="border-b border-gray-100 last:border-0"
-                      >
-                        {item.isLink && item.link && !hasChildren ? (
-                          <Link
-                            to={
-                              item.link.startsWith("/")
-                                ? item.link
-                                : `/${item.link}`
-                            }
-                            className="flex items-center justify-between py-3 text-base font-semibold text-gray-800 transition-colors hover:text-primary"
-                          >
-                            {item.label}
-                          </Link>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setOpenMenuId((prev) =>
-                                prev === item.id ? null : item.id
-                              );
-
-                              if (openMenuId === item.id) return;
-
-                              if (isDistributor) {
-                                const firstBrand = getChildSlug(item.children?.[0]);
-                                if (firstBrand) {
-                                  setActiveBrand(firstBrand);
-                                  fetchCategoryProducts(firstBrand);
-                                }
+                      return (
+                        <div key={item.id} className="border-b border-[#d9d9d9]">
+                          {hasPath && !hasChildren ? (
+                            <Link
+                              to={
+                                String(itemPath).startsWith("/")
+                                  ? String(itemPath)
+                                  : `/${String(itemPath).replace(/^\/+/, "")}`
                               }
-                            }}
-                            className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-gray-800 transition-colors hover:text-primary"
-                          >
-                            <span>{item.label}</span>
-                            {hasChildren ? (
-                              isOpen ? (
-                                <ChevronDown size={18} />
-                              ) : (
-                                <ChevronRight size={18} />
-                              )
-                            ) : null}
-                          </button>
-                        )}
+                              className="relative flex w-full items-center px-5 py-4 text-left text-[18px] font-medium text-[#111111]"
+                              onClick={handleCloseMobileMenu}
+                            >
+                              <span className="pr-8">{item.label}</span>
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextOpen =
+                                  openMenuId === item.id ? null : item.id;
+                                setOpenMenuId(nextOpen);
 
-                        {hasChildren && isOpen && !isDistributor && (
-                          <div className="flex flex-col gap-2 pb-3 pl-5">
-                            {item.children!.map((child) =>
-                              child.isLink && child.link ? (
-                                <Link
-                                  key={child.id}
-                                  to={
-                                    child.link.startsWith("/")
-                                      ? child.link
-                                      : `/${child.link}`
-                                  }
-                                  className="py-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary"
-                                >
-                                  {child.label}
-                                </Link>
-                              ) : (
-                                <span
-                                  key={child.id}
-                                  className="cursor-default py-2 text-sm font-medium text-gray-600"
-                                >
-                                  {child.label}
-                                </span>
-                              )
-                            )}
-                          </div>
-                        )}
+                                if (!nextOpen) return;
 
-                        {hasChildren && isOpen && isDistributor && (
-                          <div className="pb-4">
-                            <div className="mt-1 rounded-2xl bg-[#f7f7f7] p-3">
-                              <div className="mb-3 text-[14px] font-semibold text-[#111111]">
-                                Hãng phân phối
-                              </div>
+                                if (isDistributor) {
+                                  setOpenBrandSlug(null);
+                                  setActiveBrand(null);
+                                  setBrandCategories([]);
+                                  setActiveCategoryId(null);
+                                  setOpenCategoryId(null);
+                                }
+                              }}
+                              className="relative flex w-full items-center px-5 py-4 text-left text-[18px] font-medium text-[#111111]"
+                            >
+                              <span className="pr-8">{item.label}</span>
 
-                              <div className="space-y-1">
+                              {hasChildren &&
+                                (isOpen ? (
+                                  <ChevronDown
+                                    size={18}
+                                    strokeWidth={2.2}
+                                    className="absolute right-5 top-1/2 -translate-y-1/2 text-[#9ca3af]"
+                                  />
+                                ) : (
+                                  <ChevronRight
+                                    size={18}
+                                    strokeWidth={2.2}
+                                    className="absolute right-5 top-1/2 -translate-y-1/2 text-[#9ca3af]"
+                                  />
+                                ))}
+                            </button>
+                          )}
+
+                          {hasChildren && isOpen && !isDistributor && (
+                            <div className="pb-2">
+                              <div className="ml-5 pl-4">
                                 {item.children!.map((child) => {
-                                  const brandSlug = getChildSlug(child);
-                                  const isBrandActive =
-                                    activeBrand === brandSlug;
+                                  const childPath =
+                                    child.link ||
+                                    child.friendly_url ||
+                                    child.slug ||
+                                    child.url ||
+                                    "";
 
-                                  return (
-                                    <button
+                                  const hasChildPath = !!String(childPath).trim();
+
+                                  return hasChildPath ? (
+                                    <Link
                                       key={child.id}
-                                      type="button"
-                                      onClick={() => {
-                                        if (!brandSlug) return;
-                                        setActiveBrand(brandSlug);
-                                        fetchCategoryProducts(brandSlug);
-                                      }}
-                                      className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-[15px] transition-colors ${
-                                        isBrandActive
-                                          ? "bg-white font-semibold text-primary"
-                                          : "text-[#333333] hover:bg-white"
-                                      }`}
+                                      to={
+                                        String(childPath).startsWith("/")
+                                          ? String(childPath)
+                                          : `/${String(childPath).replace(
+                                            /^\/+/,
+                                            ""
+                                          )}`
+                                      }
+                                      className="relative flex w-full items-center py-3 text-left text-[15px] text-[#334155]"
+                                      onClick={handleCloseMobileMenu}
                                     >
-                                      {child.label}
-                                    </button>
+                                      <span className="pr-8">
+                                        {child.label || child.title}
+                                      </span>
+                                    </Link>
+                                  ) : (
+                                    <div
+                                      key={child.id}
+                                      className="relative flex w-full items-center py-3 text-[15px] text-[#334155]"
+                                    >
+                                      <span className="pr-8">
+                                        {child.label || child.title}
+                                      </span>
+                                    </div>
                                   );
                                 })}
                               </div>
-
-                              <div className="mt-4 border-t border-gray-200 pt-4">
-                                {mobileMegaLoading ? (
-                                  <div className="text-sm text-gray-500">
-                                    Đang tải danh mục...
-                                  </div>
-                                ) : brandCategories.length === 0 ? (
-                                  <div className="text-sm text-gray-500">
-                                    Không có danh mục
-                                  </div>
-                                ) : (
-                                  <>
-                                    <div className="mb-3 text-[14px] font-semibold text-[#111111]">
-                                      Danh mục
-                                    </div>
-
-                                    <div className="space-y-1">
-                                      {brandCategories.map((category) => {
-                                        const isCategoryActive =
-                                          activeCategoryId === category.id;
-
-                                        return (
-                                          <button
-                                            key={category.id}
-                                            type="button"
-                                            onClick={() =>
-                                              setActiveCategoryId(category.id)
-                                            }
-                                            className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-[14px] transition-colors ${
-                                              isCategoryActive
-                                                ? "bg-white font-semibold text-primary"
-                                                : "text-[#333333] hover:bg-white"
-                                            }`}
-                                          >
-                                            {category.title}
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-
-                                    <div className="mt-4 border-t border-gray-200 pt-4">
-                                      <div className="mb-3 text-[14px] font-semibold text-[#111111]">
-                                        {activeCategory?.title || "Sản phẩm"}
-                                      </div>
-
-                                      {!activeCategory ||
-                                      activeCategory.products.length === 0 ? (
-                                        <div className="text-sm text-gray-500">
-                                          Danh mục này chưa có sản phẩm
-                                        </div>
-                                      ) : (
-                                        <div className="space-y-3">
-                                          {activeCategory.products.map(
-                                            (product) => (
-                                              <Link
-                                                key={product.id}
-                                                to={`/san-pham/${product.url}`}
-                                                className="block rounded-xl bg-white p-3 transition-shadow hover:shadow-md"
-                                                onClick={handleCloseMobileMenu}
-                                              >
-                                                <div className="text-sm font-medium text-[#111111]">
-                                                  {product.name}
-                                                </div>
-
-                                                <div className="mt-1">
-                                                  {product.priceBase > 0 && (
-                                                    <div className="text-sm font-semibold text-[#ff7a00]">
-                                                      {formatPrice(
-                                                        product.priceBase
-                                                      )}
-                                                    </div>
-                                                  )}
-
-                                                  {product.marketPrice > 0 &&
-                                                    product.marketPrice >
-                                                      product.priceBase && (
-                                                      <div className="mt-0.5 text-xs text-gray-400 line-through">
-                                                        {formatPrice(
-                                                          product.marketPrice
-                                                        )}
-                                                      </div>
-                                                    )}
-                                                </div>
-                                              </Link>
-                                            )
-                                          )}
-                                        </div>
-                                      )}
-                                    </div>
-                                  </>
-                                )}
-                              </div>
                             </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                          )}
+
+                          {hasChildren && isOpen && isDistributor && (
+                            <div className="pb-2">
+                              {item.children!.map((child) => {
+                                const brandSlug = getChildSlug(child);
+                                const isBrandOpen =
+                                  openBrandSlug === brandSlug;
+
+                                return (
+                                  <div key={child.id}>
+                                    <div
+                                      className={`relative flex w-full items-center px-8 py-3 text-left text-[16px] ${activeBrand === brandSlug
+                                          ? "font-medium text-[#00BEFA]"
+                                          : "text-[#334155]"
+                                        }`}
+                                    >
+                                      <Link
+                                        to={
+                                          brandSlug
+                                            ? `/hang-phan-phoi/${brandSlug}`
+                                            : "#"
+                                        }
+                                        onClick={handleCloseMobileMenu}
+                                        className="flex-1 text-left"
+                                      >
+                                        {child.label || child.title}
+                                      </Link>
+
+                                      <button
+                                        type="button"
+                                        onClick={async (e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+
+                                          if (!brandSlug) return;
+
+                                          const next =
+                                            openBrandSlug === brandSlug
+                                              ? null
+                                              : brandSlug;
+                                          setOpenBrandSlug(next);
+
+                                          if (next) {
+                                            setActiveBrand(brandSlug);
+                                            await fetchCategoryProducts(
+                                              brandSlug
+                                            );
+                                          } else {
+                                            setBrandCategories([]);
+                                            setActiveCategoryId(null);
+                                            setOpenCategoryId(null);
+                                          }
+                                        }}
+                                        className="absolute right-5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center"
+                                      >
+                                        {isBrandOpen ? (
+                                          <ChevronDown
+                                            size={17}
+                                            className="text-[#9ca3af]"
+                                          />
+                                        ) : (
+                                          <ChevronRight
+                                            size={17}
+                                            className="text-[#9ca3af]"
+                                          />
+                                        )}
+                                      </button>
+                                    </div>
+
+                                    {isBrandOpen && (
+                                      <div className="ml-8 border-l border-[#d9d9d9] pl-6">
+                                        {mobileMegaLoading ? (
+                                          <div className="py-3 text-[14px] text-[#64748b]">
+                                            Đang tải...
+                                          </div>
+                                        ) : (
+                                          brandCategories.map((category) => {
+                                            const isCategoryOpen =
+                                              openCategoryId === category.id;
+
+                                            return (
+                                              <div key={category.id}>
+                                                <Link
+                                                  to={
+                                                    category.url
+                                                      ? `/hang-phan-phoi/${brandSlug}?category=${encodeURIComponent(
+                                                        category.url
+                                                      )}`
+                                                      : `/hang-phan-phoi/${brandSlug}`
+                                                  }
+                                                  onClick={handleCloseMobileMenu}
+                                                  className={`relative flex w-full items-center py-3 text-left text-[15px] ${isCategoryOpen
+                                                      ? "text-[#00BEFA]"
+                                                      : "text-[#334155]"
+                                                    }`}
+                                                >
+                                                  <span className="pr-8">
+                                                    {category.title}
+                                                  </span>
+                                                </Link>
+                                              </div>
+                                            );
+                                          })
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                 </nav>
               </div>
             </motion.aside>
@@ -490,7 +486,7 @@ export default function Header() {
         )}
       </AnimatePresence>
 
-      <div className="h-[64px] desktop:h-[140px]" />
+      <div className="h-[88px] desktop:h-[100px]" />
     </>
   );
 }

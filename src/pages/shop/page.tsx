@@ -156,7 +156,7 @@ const ShopPage: React.FC = () => {
     !!filterParams.sort_by;
 
   return (
-    <div className="container bg-white py-12 max-w-7xl p-4 mx-auto md:my-5">
+    <div className="container mx-auto max-w-7xl bg-white px-4 pt-4 pb-8">
       <SeoMeta {...seo} jsonLd={schema} />
       {/* Mobile Sidebar */}
       <ShopSidebar

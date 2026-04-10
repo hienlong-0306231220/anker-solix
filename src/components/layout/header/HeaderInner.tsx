@@ -2,7 +2,7 @@ import InputSearch from "@/components/common/InputSearch";
 import { RenderCartTooltip } from "@/components/layout/header/CartTooltip";
 import UserTooltip from "@/components/layout/header/UserTooltip";
 import ProductMegaMenu from "@/components/layout/header/ProductMegaMenu";
-
+import { RenderWishlistTooltip } from "@/components/layout/header/WishlistTooltip";
 import { IMenuItem } from "@/interfaces/model/IMenu.interface";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   ShoppingCart,
   X,
+  Heart,
 } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -107,7 +108,7 @@ export const HeaderInner = memo(function HeaderInner({
     (menuItems ?? []).filter(
       (item) => item.label !== "Tuyển dụng"
     ),
-  [menuItems]);
+    [menuItems]);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -267,7 +268,6 @@ export const HeaderInner = memo(function HeaderInner({
         </div>
 
         <div className="flex items-center gap-5">
-
           <div className="relative">
             {desktopSearchOpen ? (
               <div className="w-[240px] xl:w-[280px]">
@@ -285,96 +285,66 @@ export const HeaderInner = memo(function HeaderInner({
             )}
           </div>
 
+          <RenderWishlistTooltip iconColor={iconColor} />
           <UserTooltip user={user} logout={logout} iconColor={iconColor} />
           <RenderCartTooltip data={cartItems} iconColor={iconColor} />
-
         </div>
+
       </div>
 
-      <div className="mx-auto px-3 desktop:hidden">
-        <div className="flex h-16 items-center justify-between bg-white">
-          <button
-            type="button"
-            onClick={onToggleMobileMenu}
-            className={cn("p-2 transition-colors", iconClass)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+      <div className="desktop:hidden bg-white">
+        <div className="mx-auto flex h-[60px] items-center justify-between px-4">
 
-          <Link
-            to="/"
-            className="inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
+
+
+          <Link to="/" className="inline-flex items-center">
             <img
               src="/images/logo.png"
               alt="logo"
-              width={132}
-              height={40}
-              className="h-9 w-auto"
+              className="h-7 w-auto object-contain"
               style={logoStyle}
             />
           </Link>
 
-          <div className="flex items-center gap-2">
-            <Link
-              to="/kiem-tra-bao-hanh"
-              className={cn(
-                "relative rounded-sm p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                iconClass
-              )}
-              aria-label="Kiểm tra bảo hành"
-            >
-              <ShieldCheck size={21} />
-            </Link>
+
+          <div className="flex items-center gap-3">
 
             <Link
               to={isAuthenticated ? "/tai-khoan/san-pham-yeu-thich" : "/dang-nhap"}
               className={cn(
-                "relative rounded-sm p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 iconClass
               )}
               aria-label="Sản phẩm yêu thích"
             >
-              <span className="relative block">
-                <span className="inline-flex">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m12 21-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18z" />
-                  </svg>
+              <Heart size={22} strokeWidth={2} className="block" />
+
+              {wishlistCount > 0 && (
+                <span className="absolute -right-1 -top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold leading-none text-white">
+                  {wishlistCount > 99 ? "99+" : wishlistCount}
                 </span>
-                {wishlistCount > 0 && (
-                  <span className="absolute -right-2 -top-2 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-white">
-                    {wishlistCount > 99 ? "99+" : wishlistCount}
-                  </span>
-                )}
-              </span>
+              )}
             </Link>
 
             <Link
               to="/gio-hang"
-              className={cn(
-                "relative rounded-sm p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                iconClass
-              )}
-              aria-label="Giỏ hàng"
+              className="relative flex h-9 w-9 items-center justify-center"
             >
               <ShoppingCart size={22} />
+
               {cartItems?.items.length > 0 && (
-                <span className="absolute -right-1 -top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-white">
-                  {cartItems.items.length > 99 ? "99+" : cartItems.items.length}
+                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary text-[11px] text-white">
+                  {cartItems.items.length}
                 </span>
               )}
             </Link>
+            <button
+              onClick={onToggleMobileMenu}
+              className="flex h-9 w-9 items-center justify-center"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
           </div>
         </div>
       </div>

@@ -112,11 +112,10 @@ function BannerCard({
           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
         />
         <div
-          className={`absolute inset-0 ${
-            darkOverlay
+          className={`absolute inset-0 ${darkOverlay
               ? "bg-gradient-to-t from-black/30 via-transparent to-transparent"
               : "bg-gradient-to-t from-black/15 via-transparent to-transparent"
-          }`}
+            }`}
         />
       </div>
 
@@ -143,24 +142,24 @@ export default function SectionThreeHome() {
   const bottomBanners = bannerList.slice(2, 4);
 
   const stats = [
-    "Available in 146 countries",
-    "200 Million+ Products Sold Worldwide",
-    "Pioneer in Charging Technology for 10 Years",
+    "Có mặt tại 146 quốc gia",
+    "Hơn 200 triệu sản phẩm đã được bán trên toàn thế giới",
+    "Tiên phong trong công nghệ sạc suốt 10 năm",
   ];
 
   return (
     <section className="bg-[#f3f3f3] py-10 md:py-16 lg:py-20">
       <div className="mx-auto max-w-[1800px] px-4 md:px-8 lg:px-10">
-        <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="max-w-5xl text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-black md:text-4xl lg:text-[40px]">
+            <h2 className="max-w-5xl text-[28px] font-bold leading-[0.95] tracking-[-0.04em] text-black sm:text-[34px] md:text-4xl lg:text-[40px] lg:leading-[1.05] lg:tracking-[-0.03em]">
               <span className="block">Anker SOLIX</span>
-              <span className="mt-2 block">
+              <span className="mt-1 block sm:mt-2">
                 Nguồn điện dự phòng duy nhất mà bạn cần
               </span>
             </h2>
@@ -171,14 +170,14 @@ export default function SectionThreeHome() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, delay: 0.08 }}
-            className="grid gap-4 sm:grid-cols-3 lg:gap-0"
+            className="grid grid-cols-3 gap-3 sm:gap-4 lg:gap-0"
           >
             {stats.map((item, index) => (
               <div
                 key={index}
-                className="border-black/10 py-2 sm:px-4 lg:border-l lg:first:border-l-0"
+                className="min-w-0 py-1 sm:px-4 lg:border-l lg:border-black/10 lg:first:border-l-0 lg:py-2"
               >
-                <p className="max-w-[160px] text-[12px] font-bold leading-5 tracking-[-0.02em] text-black/80">
+                <p className="max-w-[92px] text-[12px] font-semibold leading-[1.2] tracking-[-0.02em] text-black sm:max-w-[120px] sm:text-[11px] md:max-w-[160px] md:text-[12px] md:leading-5 lg:font-bold lg:text-[12px]">
                   {item}
                 </p>
               </div>

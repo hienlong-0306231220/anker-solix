@@ -1,14 +1,55 @@
+import { bannerKeys, urlImage } from "@/constants/values.constant";
+import { useBanner } from "@/hooks/useBanner";
+
+function getImageSrc(path?: string) {
+  if (!path) return "";
+  if (/^(https?:)?\/\//i.test(path)) return path;
+  const cleanPath = String(path).replace(/^\/+/, "");
+  return `${urlImage}${cleanPath}`;
+}
+
+function isExternalLink(url?: string) {
+  return !!url && /^(https?:)?\/\//i.test(url);
+}
+
 export default function PromoStrip() {
-  return (
-    <div className="hidden desktop:block bg-[#4a4f56] text-white">
-      <div className="mx-auto flex h-[50px] max-w-[1400px] items-center justify-center px-6 lg:px-8">
-        <div className="text-center text-[14px] font-medium">
-          🌿 E10 Spring Sale: 0% APR for 18 months & Free Gift Up to $3,299.
-          <a className="ml-2 font-bold underline cursor-pointer">
-            Shop Now &gt;&gt;
-          </a>
+  const banners = useBanner(bannerKeys.bannerMainHome);
+
+  if (!Array.isArray(banners) || banners.length === 0) return null;
+
+  const banner = banners[0];
+  const imageSrc = getImageSrc(banner?.picture);
+  const link = banner?.link || "#";
+
+  const content = (
+    <div className="relative w-full overflow-hidden bg-[#d6e2ea]">
+      {imageSrc ? (
+        <img
+          src={imageSrc}
+          alt={banner?.title || "Top banner"}
+          className="h-[36px] w-full object-cover desktop:h-[40px]"
+        />
+      ) : (
+        <div className="flex min-h-[52px] items-center justify-center px-4 py-2 text-center desktop:min-h-[64px]">
+          <div className="text-[12px] font-medium leading-[1.35] text-[#111111] desktop:text-[14px]">
+            {banner?.description || banner?.title || "Banner top header"}
+          </div>
         </div>
-      </div>
+      )}
     </div>
+  );
+
+  if (isExternalLink(link)) {
+    return (
+      <a href={link} target="_blank" rel="noopener noreferrer" className="block">
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <a href={link} className="block">
+      {content}
+    </a>
   );
 }
