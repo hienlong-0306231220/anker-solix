@@ -6,10 +6,13 @@ const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/;
 
 export const registerSchema = z
     .object({
-        // Account type - default is "agent"
-        type: z.string().refine((val) => val === "agent" || val === "visitor", {
-            message: "Vui lòng chọn loại tài khoản",
-        }),
+        // Register flow now only supports personal account type
+        type: z
+            .string()
+            .default("visitor")
+            .refine((val) => val === "visitor", {
+                message: "Loại tài khoản không hợp lệ",
+            }),
 
         // Common required fields
         email: z.string().min(1, "Email là bắt buộc").email("Email không hợp lệ"),
@@ -32,15 +35,6 @@ export const registerSchema = z
         brand: z.string().optional(),
         birthday: z.coerce.date({ message: "Ngày sinh không hợp lệ" }),
         provider: z.string().default("credentials"),
-
-        // Agent specific fields - required when type is "agent"
-        deliveryAddress: z.string().optional(),
-        reciptentName: z.string().optional(),
-        companyName: z.string().optional(),
-        taxCode: z.string().optional(),
-        companyAddress: z.string().optional(),
-        companyPhone: z.string().optional(),
-        companyEmail: z.string().optional(),
     })
     .superRefine((data, ctx) => {
         // Password confirmation check
@@ -50,75 +44,6 @@ export const registerSchema = z
                 message: "Mật khẩu xác nhận không khớp",
                 path: ["password_confirmation"],
             });
-        }
-
-        // Agent-specific validation
-        if (data.type === "agent") {
-            // Required fields for agent
-            if (!data.deliveryAddress || data.deliveryAddress.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Địa chỉ giao hàng là bắt buộc",
-                    path: ["deliveryAddress"],
-                });
-            }
-            if (!data.reciptentName || data.reciptentName.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Tên người nhận là bắt buộc",
-                    path: ["reciptentName"],
-                });
-            }
-            if (!data.companyName || data.companyName.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Tên công ty là bắt buộc",
-                    path: ["companyName"],
-                });
-            }
-            if (!data.taxCode || data.taxCode.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Mã số thuế là bắt buộc",
-                    path: ["taxCode"],
-                });
-            }
-            if (!data.companyAddress || data.companyAddress.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Địa chỉ công ty là bắt buộc",
-                    path: ["companyAddress"],
-                });
-            }
-            if (!data.companyPhone || data.companyPhone.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Số điện thoại công ty là bắt buộc",
-                    path: ["companyPhone"],
-                });
-            } else if (!PHONE_REGEX.test(data.companyPhone)) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Số điện thoại công ty phải có 10-11 chữ số",
-                    path: ["companyPhone"],
-                });
-            }
-            if (!data.companyEmail || data.companyEmail.trim() === "") {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    message: "Email công ty là bắt buộc",
-                    path: ["companyEmail"],
-                });
-            } else {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(data.companyEmail)) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        message: "Email công ty không hợp lệ",
-                        path: ["companyEmail"],
-                    });
-                }
-            }
         }
     });
 

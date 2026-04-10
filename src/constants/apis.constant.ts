@@ -1,12 +1,12 @@
 export const CONST_APIS = {
-  // SERVER_URL: "https://api.ecoflowvn.vn/api/member",
+  //SERVER_URL: "https://api.ecoflowvn.vn/api/member",
   SERVER_URL: "http://192.168.245.190:8030/api/member",
   // SERVER_URL: "http://192.168.20.25:8000/api/member",
   SITE: "member",
   FEATURES: {
     AUTH: {
       LOGIN: "login",
-      GET_ME: "get-me",
+      GET_ME: "get-me", 
       REGISTER: "register",
       LOGOUT: "logout",
       UPDATE: "update",

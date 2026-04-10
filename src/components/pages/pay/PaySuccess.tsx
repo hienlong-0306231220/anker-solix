@@ -18,7 +18,6 @@ interface PaySuccessProps {
   open: boolean;
   onOpenChange: (value: boolean) => void;
   onNavigateHome: () => void;
-  onNavigateOrder: () => void;
 }
 
 export default function PaySuccess({
@@ -26,49 +25,45 @@ export default function PaySuccess({
   open,
   onOpenChange,
   onNavigateHome,
-  onNavigateOrder,
 }: PaySuccessProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader className="text-center sm:text-center">
+      <DialogContent className="w-[calc(100vw-1.25rem)] max-w-[460px] gap-0 overflow-hidden border border-[#d7eaf8] bg-white p-0 shadow-2xl sm:rounded-2xl">
+        <DialogHeader className="px-6 pt-7 pb-4 text-center sm:text-center">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="w-20 h-20 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center"
+            className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-green-100"
           >
-            <CheckCircle2 className="w-10 h-10 text-green-600" />
+            <CheckCircle2 className="h-10 w-10 text-green-600" />
           </motion.div>
-          <DialogTitle className="text-2xl">
+          <DialogTitle className="text-[32px] font-black leading-none text-[#05283d]">
             Đặt hàng thành công!
           </DialogTitle>
-          <DialogDescription className="text-base">
+          <DialogDescription className="mx-auto mt-2 max-w-[320px] text-base leading-relaxed text-[#446175]">
             Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ liên hệ với bạn sớm nhất.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="bg-gray-50 rounded-xl p-4 space-y-2 text-center">
-          <p className="text-sm text-gray-500">Mã đơn hàng</p>
-          <p className="text-2xl font-bold text-[#00befa]">
+        <div className="mx-6 mb-2 rounded-xl border border-[#d7eaf8] bg-[#f8fcff] p-4 text-center">
+          <p className="text-sm text-[#7a99ac]">Mã đơn hàng</p>
+          <p className="text-[40px] font-black leading-none text-[#00befa]">
             #{data.orderId}
           </p>
-          <Separator className="my-3" />
-          <p className="text-sm text-gray-500">Tổng thanh toán</p>
-          <p className="text-xl font-bold text-gray-900">
+          <Separator className="my-3 bg-[#d7eaf8]" />
+          <p className="text-sm text-[#7a99ac]">Tổng thanh toán</p>
+          <p className="text-2xl font-extrabold text-[#05283d]">
             {formatPrice(data.total)}
           </p>
         </div>
 
-        <DialogFooter className="flex-col sm:flex-row gap-2">
-          <Button variant="outline" className="flex-1" onClick={onNavigateHome}>
-            Về trang chủ
-          </Button>
+        <DialogFooter className="px-6 pb-6 pt-4">
           <Button
-            className="flex-1 bg-[#00befa] hover:bg-[#00befa]/90"
-            onClick={onNavigateOrder}
+            className="h-11 w-full bg-[#00befa] text-[15px] font-semibold text-white hover:bg-[#00aee6]"
+            onClick={onNavigateHome}
           >
-            Xem đơn hàng
+            Quay lại trang chủ
           </Button>
         </DialogFooter>
       </DialogContent>

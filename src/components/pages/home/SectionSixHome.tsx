@@ -1,89 +1,144 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
-import "swiper/css";
-import "swiper/css/pagination";
-import { useBrand } from "@/features/brand.feature";
+import { bannerKeys } from "@/constants/values.constant";
+import { useBanner } from "@/hooks/useBanner";
+
+function isExternalLink(url?: string) {
+  return !!url && /^(https?:)?\/\//i.test(url);
+}
+
+function getImageSrc(path?: string) {
+  if (!path) return "/default-banner.jpg";
+  if (/^(https?:)?\/\//i.test(path)) return path;
+  return path;
+}
 
 export default function SectionSixHome() {
-    const { data: brands } = useBrand();
+  const banners = useBanner(bannerKeys.bannerMainHome);
+  const items = useMemo(
+    () => (Array.isArray(banners) ? banners : []),
+    [banners]
+  );
+  const [activeIndex, setActiveIndex] = useState(0);
 
-    if (!brands?.data || brands.data.length === 0) {
-        return null;
-    }
+  if (!items.length) return null;
 
-    return (
-        <section className="w-full md:py-16 py-8 bg-white overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4">
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="text-center mb-12"
+  return (
+    <section className="bg-[#f3f3f3] py-8 md:py-10 lg:py-12">
+      <div className="mx-auto w-full max-w-[1600px] px-6 md:px-8 lg:px-10">
+        <motion.h2
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="text-[34px] font-semibold leading-none tracking-[-0.045em] text-black md:text-[52px] lg:text-[64px]"
+        >
+          Discover More Solutions for You
+        </motion.h2>
+
+        <div className="mt-8 flex h-[320px] justify-center gap-3 md:h-[380px] md:gap-4 lg:h-[460px]">
+          {items.map((item, index) => {
+            const isActive = index === activeIndex;
+            const imageSrc = getImageSrc(item.picture);
+
+            const commonClass =
+              "group relative h-full shrink-0 overflow-hidden transition-all duration-500 ease-in-out";
+
+            const activeClass = "w-[430px] md:w-[570px] lg:w-[730px]";
+            const inactiveClass = "w-[46px] md:w-[56px] lg:w-[66px]";
+            const content = (
+              <>
+                <img
+                  src={imageSrc}
+                  alt={item.title}
+                  className="h-full w-full object-cover"
+                  draggable={false}
+                  onError={(e) => {
+                    e.currentTarget.src = "/default-banner.jpg";
+                  }}
+                />
+
+                <div
+                  className={`absolute inset-0 transition-all duration-500 ${
+                    isActive
+                      ? "bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                      : "bg-black/20"
+                  }`}
+                />
+
+                {isActive && (
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8 lg:p-10">
+                    <div className="max-w-[680px]">
+                      <h3 className="text-[26px] font-semibold leading-[1.05] tracking-[-0.04em] text-white md:text-[38px] lg:text-[46px]">
+                        {item.title}
+                      </h3>
+
+                      {item.description && (
+                        <p className="mt-3 max-w-[650px] text-[15px] leading-7 text-white/95 md:text-[17px] lg:text-[18px]">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
+
+                    <span className="inline-flex h-[56px] min-w-[160px] items-center justify-center bg-white px-7 text-[16px] font-medium text-black transition duration-300 group-hover:bg-black group-hover:text-white md:h-[64px] md:min-w-[180px] md:text-[18px]">
+                      Learn More
+                    </span>
+                  </div>
+                )}
+              </>
+            );
+
+            if (!item.link) {
+              return (
+                <motion.button
+                  key={item.id ?? index}
+                  type="button"
+                  layout
+                  onMouseEnter={() => setActiveIndex(index)}
+                  className={`${commonClass} ${
+                    isActive ? activeClass : inactiveClass
+                  }`}
                 >
-                    <h2 className="text-[24px] md:text-4xl font-bold uppercase text-text_primary mb-4 tracking-wide">
-                        HÃNG PHÂN PHỐI
-                    </h2>
-                    <p className="text-text_primary text-sm md:text-base font-light max-w-2xl mx-auto">
-                        Chúng tôi tự hào là đối tác phân phối chính hãng của các thương hiệu hàng đầu thế giới.
-                    </p>
-                </motion.div>
+                  {content}
+                </motion.button>
+              );
+            }
 
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
+            if (isExternalLink(item.link)) {
+              return (
+                <motion.a
+                  key={item.id ?? index}
+                  layout
+                  href={item.link}
+                  target={item.target || "_self"}
+                  rel="noreferrer"
+                  onMouseEnter={() => setActiveIndex(index)}
+                  className={`${commonClass} ${
+                    isActive ? activeClass : inactiveClass
+                  }`}
                 >
-                    <Swiper
-                        modules={[Navigation, Pagination, Autoplay]}
-                        spaceBetween={30}
-                        slidesPerView={1}
-                        centerInsufficientSlides={true}
-                        centeredSlides={false}
-                        loop={brands.data.length > 3}
-                        autoplay={{ delay: 3000, disableOnInteraction: false }}
-                        pagination={{ clickable: true }}
-                        breakpoints={{
-                            640: { slidesPerView: 2, spaceBetween: 20 },
-                            768: { slidesPerView: 3, spaceBetween: 30 },
-                            1024: { slidesPerView: 3, spaceBetween: 40 }, // Show all 3 exactly
-                        }}
-                        className="!pb-14"
-                    >
-                        {brands.data.map((item) => (
-                            <SwiperSlide key={item.id} className="h-full cursor-pointer">
-                                <Link to={`/hang-phan-phoi/${item.url}`} className="block group h-full">
-                                    <div className="flex flex-col items-center h-full p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
-                                        {/* Circular Image Container */}
-                                        <div className="w-28 h-28 md:w-40 md:h-40 rounded-full bg-gray-50 border border-gray-200 p-6 mb-5 flex-shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                                            <img
-                                                src={item.picture}
-                                                alt={item.title}
-                                                className="w-full h-full object-contain mix-blend-multiply"
-                                            />
-                                        </div>
+                  {content}
+                </motion.a>
+              );
+            }
 
-                                        {/* Content */}
-                                        <div className="text-center flex-1 flex flex-col items-center">
-                                            <h3 className="text-lg font-bold text-text_primary mb-2 group-hover:text-primary transition-colors uppercase tracking-wide">
-                                                {item.title}
-                                            </h3>
-                                            <p className="text-text_primary text-sm leading-relaxed line-clamp-3">
-                                                {item.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </Link>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-                </motion.div>
-            </div>
-        </section>
-    );
+            return (
+              <motion.a
+                key={item.id ?? index}
+                layout
+                href={item.link}
+                target={item.target || "_self"}
+                onMouseEnter={() => setActiveIndex(index)}
+                className={`${commonClass} ${
+                  isActive ? activeClass : inactiveClass
+                }`}
+              >
+                {content}
+              </motion.a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }

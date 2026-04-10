@@ -15,16 +15,9 @@ export interface IAuthRegister {
   phone: string;
   address: string;
   brand: string;
-  birthday: Date;
+  birthday: string;
   provider: string;
-  deliveryAddress: string;
-  reciptentName: string;
-  companyName: string;
-  taxCode: string;
-  companyAddress: string;
-  companyPhone: string;
-  companyEmail: string;
-  type: string;
+  type: "visitor";
 }
 
 export interface IAuthLogout {

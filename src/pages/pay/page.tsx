@@ -166,18 +166,10 @@ export default function PayPage() {
     setShowSuccess(true);
   }, []);
 
-  const handleSuccessClose = useCallback(
-    (to?: "home" | "order") => {
-      setShowSuccess(false);
-      if (!orderData?.orderId) return;
-      if (to === "home") {
-        navigate("/");
-      } else if (to === "order") {
-        navigate(`/gio-hang`);
-      }
-    },
-    [navigate, orderData?.orderId]
-  );
+  const handleSuccessClose = useCallback(() => {
+    setShowSuccess(false);
+    navigate("/");
+  }, [navigate]);
 
   useEffect(() => {
     const layout = document.querySelector(".overflow-y-hidden");
@@ -211,7 +203,7 @@ export default function PayPage() {
       {/* Background Split for Desktop */}
       <div className="hidden lg:flex fixed inset-0 pointer-events-none z-[-1]">
         <div className="w-[55%] bg-white" />
-        <div className="w-[45%] bg-[#f5f5f5] border-l border-[#d8e7f3]" />
+        <div className="w-[45%] bg-[#f9fdff] border-l border-[#d8e7f3]" />
       </div>
 
       <PayForm
@@ -260,8 +252,7 @@ export default function PayPage() {
         data={orderData}
         open={showSuccess}
         onOpenChange={setShowSuccess}
-        onNavigateHome={() => handleSuccessClose("home")}
-        onNavigateOrder={() => handleSuccessClose("order")}
+        onNavigateHome={handleSuccessClose}
       />
     </motion.div>
   );

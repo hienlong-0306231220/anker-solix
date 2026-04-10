@@ -15,6 +15,7 @@ import {
   IResponseShopMeta,
   IResponseShopSchema,
   IResponseShowroom,
+  IResponseCategoryProducts,
 } from "@/interfaces/model/IProduct.interface";
 import { IResponseProductFeatured } from "@/interfaces/model/IProductFeatured.interface";
 
@@ -60,9 +61,6 @@ export function getProduct(slug: string) {
     },
   );
 }
-
-
-
 
 
 export function getMetaProduct(slug: string) {
@@ -180,5 +178,14 @@ export function getProductLocation(slug: string, locationSlug?: string) {
     {
       method: CONST_METHODS.GET,
     },
+  );
+}
+
+export function getCategoryProducts(slugBrand: string) {
+  return fetcher<any>(
+    `${CONST_APIS.FEATURES.MODEL.PRODUCT}/category-products?slug_brand=${slugBrand}`,
+    {
+      method: CONST_METHODS.GET,
+    }
   );
 }

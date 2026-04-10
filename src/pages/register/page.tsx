@@ -30,12 +30,9 @@ function RegisterPage() {
     });
 
     return (
-        <div className="space-y-10 pb-16 md:my-5">
+        <div>
             <SeoMeta {...seo} />
-            {/* Optional: Add a Banner here if decided later, similar to LoginPage */}
-            {/* For now just a simple header or spacing as user requested no banner */}
-
-            <div className="mx-auto max-w-5xl items-start gap-10 px-4 pt-10">
+            <div className="mx-auto max-w-4xl items-start px-4 py-10 md:py-16">
                 <div className="space-y-6">
                     <div className="space-y-3">
                         <p className="text-sm sm:text-md uppercase font-semibold tracking-wide text-primary">
@@ -45,10 +42,8 @@ function RegisterPage() {
                     </div>
                 </div>
 
-                <div className="w-full mt-8 flex justify-center">
-                    <div className="w-full max-w-5xl bg-white p-6 rounded-lg shadow-sm border">
-                        <RegisterForm />
-                    </div>
+                <div className="w-full mt-3 flex justify-center">
+                    <RegisterForm />
                 </div>
             </div>
         </div>

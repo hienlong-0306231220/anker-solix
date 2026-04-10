@@ -120,6 +120,8 @@ const PayForm = ({ form, data, onSubmit, onBack, isSubmitting, children }: PayFo
   return (
     <>
       <div className="flex flex-col lg:flex-row w-full min-h-screen relative">
+        <div className="pointer-events-none absolute bottom-0 left-[55%] top-0 hidden w-px bg-[#d8e7f3] lg:block" />
+
         {/* Left Column - Form */}
         <div className="w-full lg:w-[55%] bg-white lg:bg-transparent flex lg:justify-end">
           <div className="w-full max-w-3xl px-4 lg:pr-12 lg:pl-10 py-6 md:py-10">
@@ -387,7 +389,7 @@ const PayForm = ({ form, data, onSubmit, onBack, isSubmitting, children }: PayFo
         </div>
 
         {/* Right Column - Order Summary */}
-        <div className="w-full lg:w-[45%] bg-[#f5f5f5] border-t lg:border-t-0 border-[#d8e7f3]">
+        <div className="w-full lg:w-[45%] bg-[#f9fdff] border-t lg:border-t-0 border-[#d8e7f3]">
           <div className="lg:sticky lg:top-[126px] lg:h-[calc(100vh-126px)] lg:overflow-y-auto px-4 lg:pl-12 lg:pr-10 py-6 md:py-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
             <div className="w-full max-w-xl">
               <div className="lg:hidden mb-6">
@@ -397,7 +399,7 @@ const PayForm = ({ form, data, onSubmit, onBack, isSubmitting, children }: PayFo
                   value={mobileOrderExpanded}
                   onValueChange={setMobileOrderExpanded}
                 >
-                  <AccordionItem value="order" className="border border-[#d8e7f3] rounded-none bg-[#f5f5f5]">
+                  <AccordionItem value="order" className="border border-[#d8e7f3] rounded-none bg-[#f9fdff]">
                     <AccordionTrigger className="px-4 hover:no-underline">
                       <div className="flex items-center justify-between w-full pr-2">
                         <div className="flex items-center gap-2">

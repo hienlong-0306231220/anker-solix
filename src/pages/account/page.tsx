@@ -48,7 +48,7 @@ function AccountPage() {
   return (
     <div className="bg-slate-50/60">
       <SeoMeta {...seo} />
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:py-12 md:my-5">
+      <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 lg:py-12 md:my-5">
         <main className="space-y-6">
           <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
