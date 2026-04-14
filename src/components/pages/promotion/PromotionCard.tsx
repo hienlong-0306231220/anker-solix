@@ -58,7 +58,7 @@ const PromotionCard: React.FC<{ data: IPromotionBase }> = ({ data }) => {
                     <p className="mb-1 text-xs font-semibold text-text_primary uppercase tracking-wide">Thời gian áp dụng:</p>
                     <div className="flex flex-col gap-1 text-sm font-medium text-text_primary">
                         <div className="flex items-center gap-2">
-                            <CalendarDays size={16} color="#3a85c9" strokeWidth={2} />
+                            <CalendarDays size={16} color="#00befa" strokeWidth={2} />
                             <span>Bắt đầu: {data.startDate}</span>
                         </div>
 
@@ -75,7 +75,7 @@ const PromotionCard: React.FC<{ data: IPromotionBase }> = ({ data }) => {
                 {/* Button Action */}
                 <Link
                     to={`/khuyen-mai/${data.slug}`}
-                    className={`${data.isExpired ? '' : 'text-primary'}  mt-auto flex w-full items-center justify-center rounded-lg py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:brightness-110 ${data.isExpired ? 'cursor-not-allowed bg-gray-400' : 'bg-[#3a85c9]'}`}
+                    className={`${data.isExpired ? '' : 'text-primary'}  mt-auto flex w-full items-center justify-center rounded-lg py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:brightness-110 ${data.isExpired ? 'cursor-not-allowed bg-gray-400' : 'bg-primary'}`}
 
                 >
                     {data.isExpired ? 'Đã hết hạn' : 'Xem chi tiết'}

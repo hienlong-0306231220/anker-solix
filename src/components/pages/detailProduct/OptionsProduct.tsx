@@ -39,11 +39,28 @@ export default function OptionsProduct({
   ) => {
     if (selectedOptions[optionId] === id) return;
 
-    const response = await getOptions(select.slug, id);
+    try {
+      const response = await getOptions(select.slug, id);
 
-    if (response.error_code === 200 && response.status) {
-      onOptionChange?.(index, optionId, id, false, response.data, price, name);
+      if (response.error_code === 200 && response.status) {
+        const nextOptions = Array.isArray(response.data) ? response.data : [];
+
+        onOptionChange?.(
+          index,
+          optionId,
+          id,
+          false,
+          nextOptions.length > 0 ? nextOptions : undefined,
+          price,
+          name,
+        );
+        return;
+      }
+    } catch (error) {
+      console.error("Fetch options failed:", error);
     }
+
+    onOptionChange?.(index, optionId, id, false, undefined, price, name);
   };
 
   return options?.length > 0 ? (

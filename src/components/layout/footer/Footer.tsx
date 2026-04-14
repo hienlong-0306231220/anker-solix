@@ -172,40 +172,18 @@ function BrandRow({ items }: { items: IFooterItem[] }) {
     if (!items?.length) return null
 
     return (
-        <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 lg:justify-between"
-        >
-            {items.map((item) => (
-                <div key={item.id} className="flex items-center justify-center">
-                    {item.url ? (
-                        <a
-                            href={item.url}
-                            target={safeLinkTarget(item.url)}
-                            rel={safeLinkTarget(item.url) === "_blank" ? "noopener noreferrer" : undefined}
-                            className="opacity-90 transition hover:opacity-100"
-                        >
-                            {item.icon ? (
-                                <img
-                                    src={item.icon || "/placeholder.svg"}
-                                    alt={item.title || "Brand"}
-                                    className="h-8 w-auto max-w-[180px] object-contain"
-                                />
-                            ) : (
-                                <span className="text-xl font-semibold text-white">{item.title}</span>
-                            )}
-                        </a>
-                    ) : item.icon ? (
-                        <img
-                            src={item.icon || "/placeholder.svg"}
-                            alt={item.title || "Brand"}
-                            className="h-8 w-auto max-w-[180px] object-contain opacity-90"
-                        />
-                    ) : (
-                        <span className="text-xl font-semibold text-white">{item.title}</span>
-                    )}
-                </div>
-            ))}
+        <motion.div variants={itemVariants}>
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text_primary">Chính sách</h3>
+            <ul className="space-y-2.5">
+                {items.map((item) => (
+                    <Link to={item.url ?? '#'} key={item.id} className="flex items-center gap-2">
+                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+                        <div>
+                            <span className="text-sm text-text_primary">{item.title}</span>
+                        </div>
+                    </Link>
+                ))}
+            </ul>
         </motion.div>
     )
 }
@@ -223,8 +201,7 @@ function MapBlock({ mapHtml }: { mapHtml: string }) {
             </motion.div>
         )
     }
-
-    return null
+    return null;
 }
 
 export function Footer() {

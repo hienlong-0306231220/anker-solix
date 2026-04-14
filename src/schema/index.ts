@@ -152,6 +152,9 @@ export const paySchema = z.object({
 
   deliveryMethod: z.string(),
 
+  // Phương thức thanh toán: "cod" (tiền mặt khi nhận hàng) hoặc "bank_qr" (thanh toán qua QR code ngân hàng)
+  paymentMethod: z.string().min(1, "Vui lòng chọn phương thức thanh toán"),
+
 
   note: z.string().optional(),
 });

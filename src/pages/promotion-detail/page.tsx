@@ -84,7 +84,7 @@ export default function PromotionDetailPage() {
             </p>
             <div className="flex flex-col gap-2 text-sm font-medium text-gray-700">
               <div className="flex items-center gap-2">
-                <CalendarDays size={16} color="#3a85c9" strokeWidth={2} />
+                <CalendarDays size={16} color="#00befa" strokeWidth={2} />
                 <span>Bắt đầu: {promotion.startDate}</span>
               </div>
               <div className="flex items-center gap-2">

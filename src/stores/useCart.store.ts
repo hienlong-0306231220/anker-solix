@@ -7,7 +7,7 @@ interface CartState {
   selectedIds: number[];
   setInitCart: (cart: ICart) => void;
   addItems: (items: ICartProduct[]) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  updateQuantity: (id: number, quantity: number, totalPrice?: number) => void;
   removeItems: (ids: number[]) => void;
   clearCart: () => void;
   toggleSelect: (id: number) => void;
@@ -72,14 +72,17 @@ export const useCartStore = create(
         }),
 
       // Cập nhật số lượng 1 item
-      updateQuantity: (id: number, quantity: number) =>
+      updateQuantity: (id: number, quantity: number, totalPrice?: number) =>
         set((state) => {
           const updatedItems = state.cart.items.map((item) =>
             item.id === id
               ? {
                   ...item,
                   quantity,
-                  totalPrice: quantity * item.priceBase,
+                  totalPrice:
+                    typeof totalPrice === "number"
+                      ? totalPrice
+                      : quantity * item.priceBase,
                 }
               : item
           );

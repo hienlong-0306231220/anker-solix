@@ -107,7 +107,7 @@ export default function CartPage() {
           </div>
           <Button
             onClick={handleContinueShopping}
-            className="bg-[#3a85c9] hover:bg-[#2d6ba3] text-white"
+            className="bg-primary hover:bg-primary/90 text-white"
           >
             <ArrowLeft className="size-4" />
             Tiếp tục mua sắm

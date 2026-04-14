@@ -1,8 +1,8 @@
 import InputSearch from "@/components/common/InputSearch";
 import { RenderCartTooltip } from "@/components/layout/header/CartTooltip";
+import { RenderWishlistTooltip } from "@/components/layout/header/WishlistTooltip";
 import UserTooltip from "@/components/layout/header/UserTooltip";
 import ProductMegaMenu from "@/components/layout/header/ProductMegaMenu";
-import { RenderWishlistTooltip } from "@/components/layout/header/WishlistTooltip";
 import { IMenuItem } from "@/interfaces/model/IMenu.interface";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
@@ -270,7 +270,7 @@ export const HeaderInner = memo(function HeaderInner({
         <div className="flex items-center gap-5">
           <div className="relative">
             {desktopSearchOpen ? (
-              <div className="w-[240px] xl:w-[280px]">
+              <div className="w-[240px] xl:w-[280px] ">
                 <InputSearch isTransparent={false} className="w-full" />
               </div>
             ) : (
@@ -326,18 +326,15 @@ export const HeaderInner = memo(function HeaderInner({
               )}
             </Link>
 
-            <Link
-              to="/gio-hang"
-              className="relative flex h-9 w-9 items-center justify-center"
-            >
-              <ShoppingCart size={22} />
-
-              {cartItems?.items.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary text-[11px] text-white">
-                  {cartItems.items.length}
-                </span>
+            <RenderCartTooltip
+              data={cartItems}
+              iconColor={iconColor}
+              iconSize={24}
+              className={cn(
+                "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm",
+                iconClass,
               )}
-            </Link>
+            />
             <button
               onClick={onToggleMobileMenu}
               className="flex h-9 w-9 items-center justify-center"

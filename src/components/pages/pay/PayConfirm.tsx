@@ -24,6 +24,10 @@ interface PayConfirmProps {
 
 const PayConfirm = ({ form, open, onOpenChange, onConfirm, total }: PayConfirmProps) => {
   const formValues = form.getValues();
+  const paymentMethodLabel =
+    formValues.paymentMethod === "bank_qr"
+      ? "Thanh toán bằng mã QR"
+      : "Thanh toán khi nhận hàng";
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -60,6 +64,12 @@ const PayConfirm = ({ form, open, onOpenChange, onConfirm, total }: PayConfirmPr
                   <span className="text-text_primary">Giao hàng:</span>
                   <span className="font-medium text-text_primary">
                     Giao hàng tận nơi
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-text_primary">Thanh toán:</span>
+                  <span className="font-medium text-text_primary text-right max-w-[200px]">
+                    {paymentMethodLabel}
                   </span>
                 </div>
                 <Separator className="my-2" />

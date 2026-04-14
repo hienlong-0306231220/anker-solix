@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { ReactNode, useState } from "react";
+import { UseFormRegisterReturn, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, RegisterFormValues } from "@/schema/auth.schema";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,75 @@ import { IAuthRegister } from "@/interfaces/model/IAuth.interface";
 import { useNavigate } from "react-router-dom";
 import { getValidData } from "@/lib/common.until";
 
+type FieldWrapperProps = {
+    label: string;
+    required?: boolean;
+    error?: string;
+    className?: string;
+    children: ReactNode;
+};
+
+type PasswordFieldProps = {
+    label: string;
+    placeholder: string;
+    registration: UseFormRegisterReturn;
+    error?: string;
+    isVisible: boolean;
+    onToggle: () => void;
+};
+
+function FieldWrapper({
+    label,
+    required,
+    error,
+    className,
+    children,
+}: FieldWrapperProps) {
+    return (
+        <div className={cn("space-y-2", className)}>
+            <label className="text-sm font-medium text-text_primary">
+                {label} {required && <span className="text-red-500">*</span>}
+            </label>
+            {children}
+            {error && <p className="text-sm text-red-500">{error}</p>}
+        </div>
+    );
+}
+
+function PasswordField({
+    label,
+    placeholder,
+    registration,
+    error,
+    isVisible,
+    onToggle,
+}: PasswordFieldProps) {
+    return (
+        <FieldWrapper label={label} required error={error}>
+            <div className="relative">
+                <Input
+                    type={isVisible ? "text" : "password"}
+                    placeholder={placeholder}
+                    {...registration}
+                    className="pr-10"
+                />
+                <button
+                    type="button"
+                    onClick={onToggle}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                    aria-label={isVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                >
+                    {isVisible ? (
+                        <EyeOff className="h-4 w-4" />
+                    ) : (
+                        <Eye className="h-4 w-4" />
+                    )}
+                </button>
+            </div>
+        </FieldWrapper>
+    );
+}
+
 export default function RegisterForm() {
     const navigate = useNavigate();
     const registerMutation = useAuthRegister();
@@ -19,13 +88,12 @@ export default function RegisterForm() {
     const {
         register,
         handleSubmit,
-        watch,
         formState: { errors },
     } = useForm<RegisterFormValues>({
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         resolver: zodResolver(registerSchema) as any,
         defaultValues: {
-            type: "agent",
+            type: "visitor",
             provider: "credentials",
             brand: brand,
         },
@@ -34,7 +102,8 @@ export default function RegisterForm() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-    const userType = watch("type");
+    const errorMessage = (message: unknown) =>
+        typeof message === "string" ? message : undefined;
 
     // Helper function to format date as dd-mm-yyyy (API requirement)
     const formatDate = (date: Date): string => {
@@ -46,21 +115,14 @@ export default function RegisterForm() {
 
     const onSubmit = async (data: RegisterFormValues) => {
         // Format birthday as dd-mm-yyyy and prepare payload
-        const payload = {
+        const payload: IAuthRegister = {
             ...data,
             birthday: formatDate(data.birthday),
-            // Ensure optional fields have empty string if undefined
-            deliveryAddress: data.deliveryAddress || "",
-            reciptentName: data.reciptentName || "",
-            companyName: data.companyName || "",
-            taxCode: data.taxCode || "",
-            companyAddress: data.companyAddress || "",
-            companyPhone: data.companyPhone || "",
-            companyEmail: data.companyEmail || "",
+            type: "visitor",
             brand: data.brand || brand,
         };
 
-        registerMutation.mutate(payload as unknown as IAuthRegister, {
+        registerMutation.mutate(payload, {
             onSuccess: (responseData) => {
                 // Redirect to homepage if registration successful
                 if (getValidData(responseData)) {
@@ -71,180 +133,107 @@ export default function RegisterForm() {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {/* Account Type Selection */}
-            <div className="space-y-2">
-                <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                    Lựa chọn vai trò của bạn <span className="text-red-500">*</span>
-                </label>
-                <select
-                    {...register("type")}
-                    className={cn(
-                        "flex h-10 w-full rounded-md border border-input bg-white text-text_primary [color-scheme:light] px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-                    )}
-                >
-                    <option value="agent">Đại lý</option>
-                    <option value="visitor">Khách lẻ</option>
-                </select>
-                {errors.type && (
-                    <p className="text-sm font-medium text-destructive text-red-500">
-                        {(errors.type as any)?.message}
-                    </p>
-                )}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Common Fields */}
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Họ và tên <span className="text-red-500">*</span></label>
-                    <Input placeholder="Nhập họ và tên" {...register("fullName")} />
-                    {errors.fullName && <p className="text-sm text-red-500">{errors.fullName.message}</p>}
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="w-full max-w-none py-8 space-y-10"
+        >
+            <section className="space-y-5 border-b border-[#d8e7f3] pb-8">
+                <div className="space-y-1">
+                    <h2 className="text-xl font-semibold text-text_primary">Thông tin tài khoản</h2>
+                    
                 </div>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Tên đăng nhập <span className="text-red-500">*</span></label>
-                    <Input placeholder="Nhập tên đăng nhập" {...register("username")} />
-                    {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
-                </div>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FieldWrapper
+                        label="Tên đăng nhập"
+                        required
+                        error={errorMessage(errors.username?.message)}
+                    >
+                        <Input placeholder="Nhập tên đăng nhập" {...register("username")} />
+                    </FieldWrapper>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Email <span className="text-red-500">*</span></label>
-                    <Input type="email" placeholder="email@example.com" {...register("email")} />
-                    {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
-                </div>
+                    <FieldWrapper
+                        label="Email"
+                        required
+                        error={errorMessage(errors.email?.message)}
+                    >
+                        <Input type="email" placeholder="email@example.com" {...register("email")} />
+                    </FieldWrapper>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Số điện thoại <span className="text-red-500">*</span></label>
-                    <Input placeholder="09xxxxxxxxx" {...register("phone")} />
-                    {errors.phone && <p className="text-sm text-red-500">{errors.phone.message}</p>}
-                </div>
-
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Ngày sinh <span className="text-red-500">*</span></label>
-                    <Input
-                        type="date"
-                        {...register("birthday")}
-                        className="bg-white text-text_primary [color-scheme:light]"
+                    <PasswordField
+                        label="Mật khẩu"
+                        placeholder="******"
+                        registration={register("password")}
+                        error={errorMessage(errors.password?.message)}
+                        isVisible={showPassword}
+                        onToggle={() => setShowPassword((prev) => !prev)}
                     />
-                    {errors.birthday && <p className="text-sm text-red-500">{errors.birthday.message}</p>}
+
+                    <PasswordField
+                        label="Xác nhận mật khẩu"
+                        placeholder="******"
+                        registration={register("password_confirmation")}
+                        error={errorMessage(errors.password_confirmation?.message)}
+                        isVisible={showConfirmPassword}
+                        onToggle={() => setShowConfirmPassword((prev) => !prev)}
+                    />
+                </div>
+            </section>
+
+            <section className="space-y-5 border-b border-[#d8e7f3] pb-8">
+                <div className="space-y-1">
+                    <h2 className="text-xl font-semibold text-text_primary">Thông tin cá nhân</h2>
+                    
                 </div>
 
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FieldWrapper
+                        label="Họ và tên"
+                        required
+                        error={errorMessage(errors.fullName?.message)}
+                    >
+                        <Input placeholder="Nhập họ và tên" {...register("fullName")} />
+                    </FieldWrapper>
 
+                    <FieldWrapper
+                        label="Số điện thoại"
+                        required
+                        error={errorMessage(errors.phone?.message)}
+                    >
+                        <Input placeholder="09xxxxxxxxx" {...register("phone")} />
+                    </FieldWrapper>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Địa chỉ <span className="text-red-500">*</span></label>
-                    <Input placeholder="Nhập địa chỉ" {...register("address")} />
-                    {errors.address && <p className="text-sm text-red-500">{errors.address.message}</p>}
-                </div>
-
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Mật khẩu <span className="text-red-500">*</span></label>
-                    <div className="relative">
+                    <FieldWrapper
+                        label="Ngày sinh"
+                        required
+                        error={errorMessage(errors.birthday?.message)}
+                    >
                         <Input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="******"
-                            {...register("password")}
-                            className="pr-10"
+                            type="date"
+                            {...register("birthday")}
+                            className="bg-white text-text_primary [color-scheme:light]"
                         />
-                        <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
-                        >
-                            {showPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                            ) : (
-                                <Eye className="h-4 w-4" />
-                            )}
-                            <span className="sr-only">
-                                {showPassword ? "Hide password" : "Show password"}
-                            </span>
-                        </button>
-                    </div>
-                    {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
-                </div>
+                    </FieldWrapper>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Xác nhận mật khẩu <span className="text-red-500">*</span></label>
-                    <div className="relative">
-                        <Input
-                            type={showConfirmPassword ? "text" : "password"}
-                            placeholder="******"
-                            {...register("password_confirmation")}
-                            className="pr-10"
-                        />
-                        <button
-                            type="button"
-                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
-                        >
-                            {showConfirmPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                            ) : (
-                                <Eye className="h-4 w-4" />
-                            )}
-                            <span className="sr-only">
-                                {showConfirmPassword ? "Hide password" : "Show password"}
-                            </span>
-                        </button>
-                    </div>
-                    {errors.password_confirmation && <p className="text-sm text-red-500">{errors.password_confirmation.message}</p>}
+                    <FieldWrapper
+                        label="Địa chỉ"
+                        required
+                        error={errorMessage(errors.address?.message)}
+                    >
+                        <Input placeholder="Nhập địa chỉ" {...register("address")} />
+                    </FieldWrapper>
                 </div>
+            </section>
+
+            <div className="pt-1">
+                <Button
+                    type="submit"
+                    className="w-full text-white font-extrabold bg-primary"
+                    disabled={registerMutation.isPending}
+                >
+                    {registerMutation.isPending ? "Đang xử lý..." : "Đăng ký"}
+                </Button>
             </div>
-
-            {/* Agent Specific Fields */}
-            {userType === "agent" && (
-                <div className="space-y-4 pt-4 border-t">
-                    <h3 className="text-lg font-semibold">Thông tin đại lý</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Tên công ty <span className="text-red-500">*</span></label>
-                            <Input placeholder="Công ty TNHH..." {...register("companyName")} />
-                            {errors.companyName && <p className="text-sm text-red-500">{errors.companyName.message}</p>}
-                        </div>
-
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Mã số thuế <span className="text-red-500">*</span></label>
-                            <Input placeholder="Nhập mã số thuế" {...register("taxCode")} />
-                            {errors.taxCode && <p className="text-sm text-red-500">{errors.taxCode.message}</p>}
-                        </div>
-
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">Email công ty <span className="text-red-500">*</span></label>
-                            <Input type="email" placeholder="company@example.com" {...register("companyEmail")} />
-                            {errors.companyEmail && <p className="text-sm text-red-500">{errors.companyEmail.message}</p>}
-                        </div>
-
-                        <div className="space-y-2">
-                            <label className="text-sm font-medium">SĐT công ty <span className="text-red-500">*</span></label>
-                            <Input placeholder="SĐT công ty" {...register("companyPhone")} />
-                            {errors.companyPhone && <p className="text-sm text-red-500">{errors.companyPhone.message}</p>}
-                        </div>
-
-                        <div className="space-y-2 md:col-span-2">
-                            <label className="text-sm font-medium">Địa chỉ công ty <span className="text-red-500">*</span></label>
-                            <Input placeholder="Địa chỉ công ty" {...register("companyAddress")} />
-                            {errors.companyAddress && <p className="text-sm text-red-500">{errors.companyAddress.message}</p>}
-                        </div>
-
-                        <div className="space-y-2 md:col-span-2">
-                            <label className="text-sm font-medium">Tên người nhận <span className="text-red-500">*</span></label>
-                            <Input placeholder="Tên người nhận hàng" {...register("reciptentName")} />
-                            {errors.reciptentName && <p className="text-sm text-red-500">{errors.reciptentName.message}</p>}
-                        </div>
-
-                        <div className="space-y-2 md:col-span-2">
-                            <label className="text-sm font-medium">Địa chỉ giao hàng <span className="text-red-500">*</span></label>
-                            <Input placeholder="Địa chỉ giao hàng" {...register("deliveryAddress")} />
-                            {errors.deliveryAddress && <p className="text-sm text-red-500">{errors.deliveryAddress.message}</p>}
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            <Button type="submit" className="w-full text-white bg-primary border border-primary disabled:opacity-50 disabled:hover:bg-primary disabled:hover:border-primary" disabled={registerMutation.isPending}>
-                {registerMutation.isPending ? "Đang xử lý..." : "Đăng ký"}
-            </Button>
         </form>
     );
 }

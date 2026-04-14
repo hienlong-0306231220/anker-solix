@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Headset, Heart, ShoppingCart, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -20,7 +20,22 @@ import { useCreateCart, useBuyNow } from "@/features/cart.feature";
 import { useCreateOrder } from "@/features/order.feature";
 import { useToggleWishlist } from "@/features/wishlist.feature";
 import { useAuthStore } from "@/stores/auth.store";
-import ProductAvailableAt from "./ProductAvailableAt";
+
+const buildDefaultSelections = (optionList: IOption[] = []): IAddCart["option"] =>
+  optionList.flatMap((item) => {
+    const firstValue = item.values?.[0];
+
+    if (!firstValue) return [];
+
+    return [
+      {
+        optionId: item.optionId,
+        valueId: firstValue.id,
+        price: firstValue.price ?? 0,
+        name: firstValue.value ?? "",
+      },
+    ];
+  });
 
 export default function ProductInfo({
   product,
@@ -39,29 +54,44 @@ export default function ProductInfo({
   const { mutate: createOrder, isPending: isCreatingOrder } = useCreateOrder();
   const [isFavorite, setIsFavorite] = useState<boolean>(product.isFavorite);
 
-  const [select, setSelect] = useState<IAddCart>({
+  const [select, setSelect] = useState<IAddCart>(() => ({
     brand: brand,
     productId: product.id,
     quantity: product.quantity,
     slug: product.url,
-    option: options.map((item) => ({
-      optionId: item.optionId,
-      valueId: item.values[0].id,
-      price: item.values[0].price,
-      name: item.values[0].value,
-    })),
-  });
-
-  const totalOptionPrice = useMemo(
-    () => select.option.reduce((sum, o) => sum + o.price, 0),
-    [select.option],
-  );
+    option: buildDefaultSelections(options ?? []),
+  }));
+  const lastProductIdRef = useRef(product.id);
 
   const isAvailable = product.stock > 0 && product.status === true;
 
   useEffect(() => {
     setIsFavorite(product.isFavorite);
   }, [product.id, product.isFavorite]);
+
+  useEffect(() => {
+    if (lastProductIdRef.current === product.id) return;
+
+    lastProductIdRef.current = product.id;
+    setOption(options ?? []);
+    setSelect((prev) => ({
+      ...prev,
+      productId: product.id,
+      quantity: product.quantity,
+      slug: product.url,
+      option: buildDefaultSelections(options ?? []),
+    }));
+  }, [options, product.id, product.quantity, product.url]);
+
+  useEffect(() => {
+    if (!options?.length) return;
+
+    setOption(options);
+    setSelect((prev) => ({
+      ...prev,
+      option: buildDefaultSelections(options),
+    }));
+  }, [options]);
 
   const priceText = getPrice(product);
   const shouldShowPrice = product.stock > 0 && product.priceBase > 0;
@@ -75,23 +105,47 @@ export default function ProductInfo({
     price?: number,
     name?: string,
   ) => {
-    if (newOptionData) setOption(newOptionData);
+    const nextOptionData =
+      Array.isArray(newOptionData) && newOptionData.length > 0
+        ? newOptionData
+        : null;
+
+    if (nextOptionData) setOption(nextOptionData);
 
     setSelect((prev) => ({
       ...prev,
       option:
-        isChild || !newOptionData
+        isChild || !nextOptionData
           ? prev.option.map((item, i) =>
             i === index
-              ? { optionId, valueId, price: price || 0, name: name || "" }
+              ? {
+                optionId,
+                valueId,
+                price: price ?? 0,
+                name: name ?? "",
+              }
               : item,
           )
-          : newOptionData.map((item, idx) => ({
-            optionId: idx === index ? optionId : item.optionId,
-            valueId: idx === index ? valueId : item.values[0].id,
-            price: idx === index ? price || 0 : item.values[0].price || 0,
-            name: idx === index ? name || "" : item.values[0].value || "",
-          })),
+          : nextOptionData.map((item, idx) => {
+            const defaultValue = item.values?.[0];
+            const prevValue = prev.option[idx];
+
+            return {
+              optionId: idx === index ? optionId : item.optionId,
+              valueId:
+                idx === index
+                  ? valueId
+                  : defaultValue?.id ?? prevValue?.valueId ?? 0,
+              price:
+                idx === index
+                  ? price ?? 0
+                  : defaultValue?.price ?? prevValue?.price ?? 0,
+              name:
+                idx === index
+                  ? name ?? ""
+                  : defaultValue?.value ?? prevValue?.name ?? "",
+            };
+          }),
     }));
   };
 
@@ -192,9 +246,9 @@ export default function ProductInfo({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Title */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
         <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl text-balance">
           {product.name}
         </h1>
@@ -213,60 +267,53 @@ export default function ProductInfo({
         </button>
       </div>
 
-      {/* Stock Status */}
-      <div className="flex items-center gap-2">
-        <span
-          className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${isAvailable
-            ? "bg-green-100 text-green-700"
-            : "bg-red-100 text-red-700"
-            }`}
-        >
-          {isAvailable ? "Còn hàng" : "Liên hệ kinh doanh"}
-        </span>
-      </div>
-
-      {/* Price */}
-      {shouldShowPrice ? (
-        <div className="flex flex-wrap items-baseline gap-3">
-          <span className="text-3xl font-bold text-primary">{priceText}</span>
-
-          {getMarketPrice(product) && (
-            <>
-              <span className="text-lg text-gray-400 line-through">
-                {getMarketPrice(product)}
-              </span>
-              {product.marketPrice !== undefined &&
-                calcDiscountPercentage(product.priceBase, product.marketPrice) >
-                0 && (
-                  <span className="rounded-md bg-red-100 px-2 py-0.5 text-sm font-semibold text-red-600">
-                    -
-                    {calcDiscountPercentage(
-                      product.priceBase,
-                      product.marketPrice,
-                    )}
-                    %
-                  </span>
-                )}
-            </>
-          )}
+      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+        {/* Stock Status */}
+        <div className="flex items-center gap-2">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${isAvailable
+              ? "bg-green-100 text-green-700"
+              : "bg-red-100 text-red-700"
+              }`}
+          >
+            {isAvailable ? "Còn hàng" : "Liên hệ kinh doanh"}
+          </span>
         </div>
-      ) : (
-        <div className="text-2xl font-bold text-primary">Liên hệ</div>
-      )}
+
+        {/* Price */}
+        {shouldShowPrice ? (
+          <div className="flex flex-wrap items-baseline gap-3">
+            <span className="text-3xl font-bold text-primary">{priceText}</span>
+
+            {getMarketPrice(product) && (
+              <>
+                <span className="text-lg text-gray-400 line-through">
+                  {getMarketPrice(product)}
+                </span>
+                {product.marketPrice !== undefined &&
+                  calcDiscountPercentage(product.priceBase, product.marketPrice) >
+                  0 && (
+                    <span className="rounded-md bg-red-100 px-2 py-0.5 text-sm font-semibold text-red-600">
+                      -
+                      {calcDiscountPercentage(
+                        product.priceBase,
+                        product.marketPrice,
+                      )}
+                      %
+                    </span>
+                  )}
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="text-2xl font-bold text-primary">Liên hệ</div>
+        )}
+      </div>
 
       {/* Short Description */}
       {product.shortDescription && (
         <PostProduct data={product.shortDescription} />
       )}
-
-      {/* chi nhánh có hàng - memoized để tránh re-render */}
-      {useMemo(
-        () => (
-          <ProductAvailableAt slug={product.url} />
-        ),
-        [product.url],
-      )}
-
       <OptionsProduct
         options={option}
         select={select}
@@ -284,83 +331,80 @@ export default function ProductInfo({
         />
       </div>
 
-      {/* Subtotal */}
-      {shouldShowPrice && (
-        <div className="p-4 rounded-lg bg-primary/5">
-          <div className="flex items-start md:items-center justify-between md:flex-row flex-col">
-            <span className="text-gray-600">Giá tạm tính:</span>
-            <div className="flex items-end gap-3">
-              <span className="text-2xl font-bold text-primary">
-                {formatPrice(
-                  (product.priceBase + totalOptionPrice) * select.quantity,
+      <div className="sticky bottom-0 z-20 -mx-1 border-t border-slate-200 bg-white/95 px-1 pb-0 pt-3 backdrop-blur supports-[backdrop-filter]:bg-white/85 lg:-bottom-4">
+        {/* Subtotal */}
+        {shouldShowPrice && (
+          <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+            <div className="flex items-start justify-between md:flex-row md:items-center flex-col">
+              <span className="text-gray-600">Giá tạm tính:</span>
+              <div className="flex items-end gap-3">
+                <span className="text-2xl font-bold text-primary">
+                  {formatPrice(product.priceBase * select.quantity)}
+                </span>
+                {getMarketPrice(product) && (
+                  <>
+                    <span className="text-base text-gray-400 line-through">
+                      {formatPrice(product.marketPrice * select.quantity)}
+                    </span>
+                    {product.marketPrice !== undefined &&
+                      calcDiscountPercentage(
+                        product.priceBase,
+                        product.marketPrice,
+                      ) > 0 && (
+                        <span className="rounded-md bg-red-100 px-2 py-0.5 text-sm font-semibold text-red-600">
+                          -
+                          {calcDiscountPercentage(
+                            product.priceBase,
+                            product.marketPrice,
+                          )}
+                          %
+                        </span>
+                      )}
+                  </>
                 )}
-              </span>
-              {getMarketPrice(product) && (
-                <>
-                  <span className="text-base text-gray-400 line-through">
-                    {formatPrice(
-                      (product.marketPrice + totalOptionPrice) *
-                      select.quantity,
-                    )}
-                  </span>
-                  {product.marketPrice !== undefined &&
-                    calcDiscountPercentage(
-                      product.priceBase,
-                      product.marketPrice,
-                    ) > 0 && (
-                      <span className="rounded-md bg-red-100 px-2 py-0.5 text-sm font-semibold text-red-600">
-                        -
-                        {calcDiscountPercentage(
-                          product.priceBase,
-                          product.marketPrice,
-                        )}
-                        %
-                      </span>
-                    )}
-                </>
-              )}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* CTA Buttons */}
-      {shouldShowPrice ? (
-        <div className="flex flex-col gap-3 sm:flex-row">
+        {/* CTA Buttons */}
+        {shouldShowPrice ? (
+          <div className="flex flex-col gap-3 pt-3 sm:flex-row">
+            <Button
+              disabled={!isAvailable || isAdding}
+              size="lg"
+              className="flex-1 rounded-xl py-4 text-base font-semibold text-white md:py-6"
+              onClick={handleAddToCart}
+            >
+              <ShoppingCart className="w-5 h-5" />
+              Thêm vào giỏ
+            </Button>
+            <Button
+              variant="outline"
+              disabled={!isAvailable || isBuyingNow || isCreatingOrder}
+              size="lg"
+              className="flex-1 rounded-xl border-2 border-primary bg-transparent py-4 text-base font-semibold text-primary hover:bg-primary/5 md:py-6"
+              onClick={handleBuyNow}
+            >
+              <Zap className="w-5 h-5" />
+              {isBuyingNow || isCreatingOrder ? "Đang xử lý..." : "Mua ngay"}
+            </Button>
+          </div>
+        ) : (
           <Button
-            disabled={!isAvailable || isAdding}
-            size="lg"
-            className="flex-1 py-4 md:py-6 text-base font-semibold text-white rounded-xl"
-            onClick={handleAddToCart}
-          >
-            <ShoppingCart className="w-5 h-5" />
-            Thêm vào giỏ
-          </Button>
-          <Button
+            asChild
             variant="outline"
-            disabled={!isAvailable || isBuyingNow || isCreatingOrder}
             size="lg"
-            className="flex-1 py-4 md:py-6 text-base font-semibold bg-transparent border-2 rounded-xl border-primary text-primary hover:bg-primary/5"
-            onClick={handleBuyNow}
+            disabled={!isAvailable}
+            className="flex-1 w-full rounded-xl border-2 border-primary bg-transparent py-6 text-base font-semibold text-primary hover:bg-primary/5"
           >
-            <Zap className="w-5 h-5" />
-            {isBuyingNow || isCreatingOrder ? "Đang xử lý..." : "Mua ngay"}
+            <a href="tel:0378949705" className="flex items-center gap-2">
+              <Headset className="w-5 h-5" />
+              Liên hệ
+            </a>
           </Button>
-        </div>
-      ) : (
-        <Button
-          asChild
-          variant="outline"
-          size="lg"
-          disabled={!isAvailable}
-          className="flex-1 w-full py-6 text-base font-semibold bg-transparent border-2 rounded-xl border-primary text-primary hover:bg-primary/5"
-        >
-          <a href="tel:0378949705" className="flex items-center gap-2">
-            <Headset className="w-5 h-5" />
-            Liên hệ
-          </a>
-        </Button>
-      )}
+        )}
+      </div>
     </div>
   );
 }

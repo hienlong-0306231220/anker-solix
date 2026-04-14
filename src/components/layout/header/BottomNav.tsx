@@ -86,8 +86,14 @@ export default function BottomNav() {
     const { mutate: logout } = useAuthLogout();
 
     // Stable callbacks to prevent re-renders
-    const handleSearchClick = useCallback(() => setSearchOpen(true), []);
-    const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
+    const handleSearchClick = useCallback(() => {
+        setSearchOpen(true);
+        document.body.classList.add("hide-header");
+    }, []);
+    const handleCloseSearch = useCallback(() => {
+        setSearchOpen(false);
+        document.body.classList.remove("hide-header");
+    }, []);
 
     return (
         <>

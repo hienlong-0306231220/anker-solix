@@ -57,10 +57,19 @@ export default function ChangePasswordForm() {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-xl py-6 space-y-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                    Cập nhật mật khẩu
+                </p>
+                <p className="mt-2 text-sm text-slate-600">
+                    Vui lòng nhập chính xác mật khẩu hiện tại và mật khẩu mới.
+                </p>
+            </div>
+
             {/* Current Password */}
             <div className="space-y-1.5">
-                <label htmlFor="currentPassword" className="text-sm font-medium text-text_primary">
+                <label htmlFor="currentPassword" className="text-sm font-semibold text-slate-800">
                     Mật khẩu hiện tại
                 </label>
                 <div className="relative">
@@ -71,13 +80,13 @@ export default function ChangePasswordForm() {
                         autoComplete="current-password"
                         {...register("currentPassword")}
                         aria-invalid={!!errors.currentPassword}
-                        className="pr-10"
+                        className="hide-native-password-toggle h-11 rounded-xl border-slate-200 bg-white pr-10"
                     />
                     <button
                         type="button"
                         tabIndex={-1}
                         onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 focus:outline-none"
                     >
                         {showCurrentPassword ? (
                             <EyeOff className="h-4 w-4" />
@@ -96,7 +105,7 @@ export default function ChangePasswordForm() {
 
             {/* New Password */}
             <div className="space-y-1.5">
-                <label htmlFor="newPassword" className="text-sm font-medium text-text_primary">
+                <label htmlFor="newPassword" className="text-sm font-semibold text-slate-800">
                     Mật khẩu mới
                 </label>
                 <div className="relative">
@@ -107,13 +116,13 @@ export default function ChangePasswordForm() {
                         autoComplete="new-password"
                         {...register("newPassword")}
                         aria-invalid={!!errors.newPassword}
-                        className="pr-10"
+                        className="hide-native-password-toggle h-11 rounded-xl border-slate-200 bg-white pr-10"
                     />
                     <button
                         type="button"
                         tabIndex={-1}
                         onClick={() => setShowNewPassword(!showNewPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 focus:outline-none"
                     >
                         {showNewPassword ? (
                             <EyeOff className="h-4 w-4" />
@@ -132,7 +141,7 @@ export default function ChangePasswordForm() {
 
             {/* Confirm Password */}
             <div className="space-y-1.5">
-                <label htmlFor="confirmPassword" className="text-sm font-medium text-text_primary">
+                <label htmlFor="confirmPassword" className="text-sm font-semibold text-slate-800">
                     Xác nhận mật khẩu mới
                 </label>
                 <div className="relative">
@@ -143,13 +152,13 @@ export default function ChangePasswordForm() {
                         autoComplete="new-password"
                         {...register("confirmPassword")}
                         aria-invalid={!!errors.confirmPassword}
-                        className="pr-10"
+                        className="hide-native-password-toggle h-11 rounded-xl border-slate-200 bg-white pr-10"
                     />
                     <button
                         type="button"
                         tabIndex={-1}
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 focus:outline-none"
                     >
                         {showConfirmPassword ? (
                             <EyeOff className="h-4 w-4" />
@@ -167,19 +176,19 @@ export default function ChangePasswordForm() {
             </div>
 
             {/* Buttons */}
-            <div className="flex gap-4 pt-4">
+            <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
                 <Button
                     type="button"
                     variant="outline"
                     onClick={handleCancel}
-                    className="flex-1 text-primary border-primary hover:bg-primary/10 font-semibold"
+                    className="h-11 rounded-xl border-primary text-primary hover:bg-primary/10 sm:w-32"
                 >
                     Hủy
                 </Button>
                 <Button
                     type="submit"
                     disabled={isPending || !isValid}
-                    className="flex-1 text-white font-extrabold bg-primary hover:bg-primary/80"
+                    className="h-11 rounded-xl border border-primary bg-primary font-semibold text-white hover:bg-white hover:text-primary sm:w-48"
                 >
                     {isPending ? "Đang xử lý..." : "Đổi mật khẩu"}
                 </Button>

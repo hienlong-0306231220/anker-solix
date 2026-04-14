@@ -62,15 +62,15 @@ function FloatingInput({
         <div className="relative">
             <div
                 className={`
-          relative rounded-xl border-2 transition-all duration-200
-          ${error ? "border-red-400" : "border-gray-200 hover:border-gray-300"}
-          ${disabled || isEmailField ? "bg-gray-50" : "bg-white"}
+          relative rounded-xl border transition-all duration-200
+          ${error ? "border-red-400" : "border-slate-200"}
+          ${disabled || isEmailField ? "bg-slate-100" : "bg-white"}
         `}
             >
                 {/* Floating Label */}
                 <label
                     htmlFor={name}
-                    className="absolute left-4 top-2 text-xs text-gray-400 pointer-events-none"
+                    className="pointer-events-none absolute left-4 top-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400"
                 >
                     {label}
                 </label>
@@ -82,9 +82,9 @@ function FloatingInput({
                     disabled={disabled || isEmailField}
                     className={`
             w-full pt-6 pb-3 px-4 bg-transparent rounded-xl
-            text-gray-900 text-base font-medium
+                    text-slate-900 text-base font-medium
             focus:outline-none
-            disabled:cursor-not-allowed disabled:text-gray-500
+                    disabled:cursor-not-allowed disabled:text-slate-500
           `}
                     {...inputProps}
                 />
@@ -107,11 +107,11 @@ interface DisplayFieldProps {
 
 function DisplayField({ label, value }: DisplayFieldProps) {
     return (
-        <div className="relative rounded-xl border-2 border-gray-200 bg-gray-50">
-            <label className="absolute left-4 top-2 text-xs text-gray-400">
+        <div className="relative rounded-xl border border-slate-200 bg-slate-100">
+            <label className="absolute left-4 top-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {label}
             </label>
-            <div className="pt-6 pb-3 px-4 text-gray-600 text-base">
+            <div className="pt-6 pb-3 px-4 text-base text-slate-600">
                 {value || "—"}
             </div>
         </div>
@@ -194,132 +194,126 @@ export default function ProfileForm() {
     const isAgent = user?.type === "agent";
 
     return (
-        <div className="w-full max-w-6xl mx-auto">
-            {/* Card Container */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-                {/* Header Section */}
-                <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-semibold text-gray-900">
-                        Thông tin tài khoản
-                    </h2>
+        <div className="mx-auto w-full">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div className="flex flex-col gap-4 border-b border-slate-200 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+                        <div>
+                            <h3 className="text-2xl font-semibold text-slate-900">
+                                Thông tin tài khoản
+                            </h3>
+                        </div>
 
-                    {/* Edit/Cancel Toggle Button */}
-                    <button
-                        type="button"
-                        onClick={() => (isEditing ? handleCancel() : setIsEditing(true))}
-                        className="text-primary hover:text-primary/80 font-medium text-sm transition-colors"
-                    >
-                        {isEditing ? "Hủy" : "Chỉnh sửa"}
-                    </button>
-                </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Button
+                                type="button"
+                                variant={isEditing ? "outline" : "default"}
+                                onClick={() => (isEditing ? handleCancel() : setIsEditing(true))}
+                                className={
+                                    isEditing
+                                        ? "border-slate-300"
+                                        : "border border-primary bg-primary text-white hover:bg-white hover:text-primary"
+                                }
+                            >
+                                {isEditing ? "Hủy" : "Chỉnh sửa"}
+                            </Button>
 
-                {/* Form */}
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    {/* Basic Fields Grid - 2 columns on desktop */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        {/* Email - Always readonly, uses separate prop */}
-                        <FloatingInput
-                            label="Email"
-                            name="email"
-                            register={register}
-                            isEmailField={true}
-                            emailValue={user?.email || ""}
-                        />
-
-                        {/* Full Name - Editable */}
-                        <FloatingInput
-                            label="Họ và tên"
-                            name="fullName"
-                            disabled={!isEditing}
-                            error={errors.fullName?.message}
-                            register={register}
-                        />
-
-                        {/* Phone - Editable */}
-                        <FloatingInput
-                            label="Số điện thoại"
-                            name="phone"
-                            disabled={!isEditing}
-                            error={errors.phone?.message}
-                            register={register}
-                        />
-
-                        {/* Birthday - Editable, format dd-mm-yyyy */}
-                        <FloatingInput
-                            label="Ngày sinh (dd-mm-yyyy)"
-                            name="birthday"
-                            disabled={!isEditing}
-                            error={errors.birthday?.message}
-                            register={register}
-                        />
+                            {isEditing && (
+                                <Button
+                                    type="submit"
+                                    disabled={isPending}
+                                    className="border border-primary bg-primary text-white hover:bg-white hover:text-primary"
+                                >
+                                    {isPending ? "Đang cập nhật..." : "Lưu thay đổi"}
+                                </Button>
+                            )}
+                        </div>
                     </div>
 
-                    {/* Address - Full width, Editable */}
-                    <div className="mb-6">
-                        <FloatingInput
-                            label="Địa chỉ"
-                            name="address"
-                            disabled={!isEditing}
-                            error={errors.address?.message}
-                            register={register}
-                        />
+                    <div className="px-6 py-6 md:px-8">
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                                <FloatingInput
+                                    label="Email"
+                                    name="email"
+                                    register={register}
+                                    isEmailField={true}
+                                    emailValue={user?.email || ""}
+                                />
+
+                                <FloatingInput
+                                    label="Họ và tên"
+                                    name="fullName"
+                                    disabled={!isEditing}
+                                    error={errors.fullName?.message}
+                                    register={register}
+                                />
+
+                                <FloatingInput
+                                    label="Số điện thoại"
+                                    name="phone"
+                                    disabled={!isEditing}
+                                    error={errors.phone?.message}
+                                    register={register}
+                                />
+
+                                <FloatingInput
+                                    label="Ngày sinh (dd-mm-yyyy)"
+                                    name="birthday"
+                                    disabled={!isEditing}
+                                    error={errors.birthday?.message}
+                                    register={register}
+                                />
+                            </div>
+
+                            <FloatingInput
+                                label="Địa chỉ"
+                                name="address"
+                                disabled={!isEditing}
+                                error={errors.address?.message}
+                                register={register}
+                            />
+                        </div>
                     </div>
+                </section>
 
-                    {/* Agent-specific fields section - Only display, not editable */}
-                    {isAgent && (
-                        <>
-                            {/* Divider */}
-                            <div className="border-t border-gray-200 my-6" />
-
-                            {/* Agent Section Header */}
-                            <h3 className="text-lg font-medium text-gray-700 mb-4">
+                {isAgent && (
+                    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div className="border-b border-slate-200 px-6 py-5 md:px-8">
+                            <h3 className="text-2xl font-semibold text-slate-900">
                                 Thông tin đại lý
                             </h3>
-
-                            {/* Agent Fields Grid */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <DisplayField
-                                    label="Địa chỉ giao hàng"
-                                    value={user?.deliveryAddress}
-                                />
-                                <DisplayField
-                                    label="Tên người nhận"
-                                    value={user?.recipientName}
-                                />
-                                <DisplayField label="Tên công ty" value={user?.companyName} />
-                                <DisplayField label="Mã số thuế" value={user?.taxCode} />
-                                <DisplayField
-                                    label="Địa chỉ công ty"
-                                    value={user?.companyAddress}
-                                />
-                                <DisplayField
-                                    label="SĐT công ty"
-                                    value={user?.companyPhone}
-                                />
-                                <div className="md:col-span-2">
-                                    <DisplayField
-                                        label="Email công ty"
-                                        value={user?.companyEmail}
-                                    />
-                                </div>
-                            </div>
-                        </>
-                    )}
-
-                    {/* Submit Button - Only show in edit mode */}
-                    {isEditing && (
-                        <div className="flex justify-center mt-8">
-                            <Button
-                                type="submit"
-                                disabled={isPending}
-                                className="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
-                            >
-                                {isPending ? "Đang cập nhật..." : "Cập nhật"}
-                            </Button>
                         </div>
-                    )}
-                </form>
-            </div>
+
+                        <div className="grid grid-cols-1 gap-4 px-6 py-6 md:grid-cols-2 md:px-8">
+                            <DisplayField
+                                label="Địa chỉ giao hàng"
+                                value={user?.deliveryAddress}
+                            />
+                            <DisplayField
+                                label="Tên người nhận"
+                                value={user?.recipientName}
+                            />
+                            <DisplayField label="Tên công ty" value={user?.companyName} />
+                            <DisplayField label="Mã số thuế" value={user?.taxCode} />
+                            <DisplayField
+                                label="Địa chỉ công ty"
+                                value={user?.companyAddress}
+                            />
+                            <DisplayField
+                                label="SĐT công ty"
+                                value={user?.companyPhone}
+                            />
+                            <div className="md:col-span-2">
+                                <DisplayField
+                                    label="Email công ty"
+                                    value={user?.companyEmail}
+                                />
+                            </div>
+                        </div>
+                    </section>
+                )}
+            </form>
         </div>
     );
 }

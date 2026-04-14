@@ -6,7 +6,7 @@ module.exports = {
     
     extend: {
       colors: {
-        primary: "#00BEFA",
+        primary: "#00befa",
         text_primary: "#333",
         coffee: {
           0: "#FFF",

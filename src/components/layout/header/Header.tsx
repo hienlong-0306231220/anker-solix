@@ -196,7 +196,7 @@ export default function Header() {
   return (
     <>
       <motion.header
-        className="fixed left-0 top-0 z-[1000] w-full"
+        className="header-root fixed left-0 top-0 z-[1000] w-full"
         style={headerStyles}
       >
         {!mobileMenuOpen && <PromoStrip />}
@@ -377,8 +377,8 @@ export default function Header() {
                                   <div key={child.id}>
                                     <div
                                       className={`relative flex w-full items-center px-8 py-3 text-left text-[16px] ${activeBrand === brandSlug
-                                          ? "font-medium text-[#00BEFA]"
-                                          : "text-[#334155]"
+                                        ? "font-medium text-[#00BEFA]"
+                                        : "text-[#334155]"
                                         }`}
                                     >
                                       <Link
@@ -457,8 +457,8 @@ export default function Header() {
                                                   }
                                                   onClick={handleCloseMobileMenu}
                                                   className={`relative flex w-full items-center py-3 text-left text-[15px] ${isCategoryOpen
-                                                      ? "text-[#00BEFA]"
-                                                      : "text-[#334155]"
+                                                    ? "text-[#00BEFA]"
+                                                    : "text-[#334155]"
                                                     }`}
                                                 >
                                                   <span className="pr-8">

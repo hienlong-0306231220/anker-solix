@@ -22,9 +22,12 @@ export interface ICreateOrderRequest {
 }
 
 export interface ICheckoutRequest {
+  orderId: number;
+  amount: number;
   brand: string;
   shippingAddress: string;
   deliveryMethod: string;
+  paymentMethod: "cod" | "Qr";
   email: string;
   phone: string;
   fullName: string;
@@ -46,14 +49,37 @@ export interface IOrderProduct extends OrderProductBase {
   options: string;
   selectedOptions: IOptionSelect[];
 }
-export interface IGetOrder  {
+export interface IGetOrder {
   items: IOrderProduct[];
   orderId: number;
   total: number;
 };
 
 
+export interface IQrPaymentData {
+  qr_url: string;
+  orderCode?: string;
+  order_status?: string;
+  expired_at?: string;
+  bankName?: string;
+  accountNumber?: string;
+  accountName?: string;
+  amount?: number;
+  description?: string;
+}
+
 export type IGetOrderResponse = IResponse<IGetOrder>;
 export type ICreateOrderResponse = IResponse<IOrder>;
 
-export type ICheckoutResponse = IResponse<[]>;
+export type ICheckoutResponse = IResponse<{
+  order_code?: string;
+  orderCode?: string;
+  code?: string | number;
+}> & {
+  qr_url?: string;
+  order_code?: string;
+  orderCode?: string;
+  code?: string | number;
+  order_status?: string;
+  expired_at?: string;
+};

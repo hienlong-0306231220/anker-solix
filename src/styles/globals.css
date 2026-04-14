@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-
+.hide-header header {
+  display: none !important;
+}
 
 body,
 html {
@@ -41,6 +43,39 @@ html {
 
 /* Some browsers might support hover/checked states slightly differently
 .custom-native-select option:checked {
-    background-color: #3a85c9;
+    background-color: #00befa;
     color: #fff;
 } */
+
+/* Hide native password reveal icons so only custom toggle icon is visible */
+.hide-native-password-toggle::-ms-reveal,
+.hide-native-password-toggle::-ms-clear {
+    display: none;
+}
+
+.hide-native-password-toggle::-webkit-credentials-auto-fill-button,
+.hide-native-password-toggle::-webkit-strong-password-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}
+
+/* Hide native browser controls (clear/reveal/cancel) on shared input component */
+.hide-native-input-controls::-ms-clear,
+.hide-native-input-controls::-ms-reveal {
+    display: none;
+}
+
+.hide-native-input-controls[type="search"]::-webkit-search-cancel-button,
+.hide-native-input-controls[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+.hide-native-input-controls::-webkit-credentials-auto-fill-button,
+.hide-native-input-controls::-webkit-strong-password-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}

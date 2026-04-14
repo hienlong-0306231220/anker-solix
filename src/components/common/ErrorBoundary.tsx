@@ -25,12 +25,12 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
           background: "linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #f0f9ff 100%)",
         }}
       >
-        {/* Nền gradient theo màu chủ đạo #3a85c9 */}
+        {/* Nền gradient theo màu chủ đạo #00befa */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(58, 133, 201, 0.08) 0%, rgba(147, 197, 253, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)",
+              "linear-gradient(135deg, rgba(0, 190, 250, 0.08) 0%, rgba(125, 211, 252, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)",
           }}
         />
 
@@ -43,8 +43,8 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
-                background: "radial-gradient(circle at 30% 30%, #3a85c9, #5da3db 60%)",
-                boxShadow: "0 0 12px 2px rgba(58, 133, 201, 0.15)",
+                background: "radial-gradient(circle at 30% 30%, #00befa, #7dd3fc 60%)",
+                boxShadow: "0 0 12px 2px rgba(0, 190, 250, 0.15)",
               }}
               animate={{
                 x: [0, Math.random() * 120 - 60],
@@ -74,7 +74,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               className="inline-flex"
             >
-              <AlertCircle className="w-20 h-20 mx-auto" style={{ color: "#3a85c9" }} />
+              <AlertCircle className="w-20 h-20 mx-auto" style={{ color: "#00befa" }} />
             </motion.div>
           </motion.div>
 
@@ -119,8 +119,8 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
               className="px-6 sm:px-8 py-3 rounded-full font-semibold transition-all flex items-center gap-2"
               style={{
                 color: "white",
-                background: "linear-gradient(90deg, #3a85c9 0%, #5da3db 100%)",
-                boxShadow: "0 10px 28px rgba(58, 133, 201, 0.3)",
+                background: "linear-gradient(90deg, #00befa 0%, #7dd3fc 100%)",
+                boxShadow: "0 10px 28px rgba(0, 190, 250, 0.3)",
               }}
               onClick={() => window.location.reload()}
               type="button"
@@ -153,7 +153,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
         <motion.div
           className="absolute top-20 left-10 w-20 h-20 rounded-full"
           style={{
-            border: "2px solid rgba(58, 133, 201, 0.2)",
+            border: "2px solid rgba(0, 190, 250, 0.2)",
             background:
               "radial-gradient(circle at 60% 40%, rgba(147, 197, 253, 0.25), transparent 70%)",
           }}
@@ -166,7 +166,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
 
         <motion.div
           className="absolute bottom-20 right-10 w-16 h-16 rounded-lg"
-          style={{ background: "rgba(58, 133, 201, 0.15)" }}
+          style={{ background: "rgba(0, 190, 250, 0.15)" }}
           animate={{ rotate: [0, 180, 360], y: [0, -16, 0] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
         />

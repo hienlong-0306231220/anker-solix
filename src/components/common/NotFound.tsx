@@ -74,10 +74,10 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4"
       style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #f0f9ff 100%)' }}>
 
-      {/* Nền gradient theo màu chủ đạo #3a85c9 */}
+      {/* Nền gradient theo màu chủ đạo #00befa */}
       <div className="absolute inset-0"
         style={{
-          background: 'linear-gradient(135deg, rgba(58, 133, 201, 0.08) 0%, rgba(147, 197, 253, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)'
+          background: 'linear-gradient(135deg, rgba(0, 190, 250, 0.08) 0%, rgba(125, 211, 252, 0.12) 50%, rgba(186, 230, 253, 0.08) 100%)'
         }} />
 
       {/* Hạt động / particles */}
@@ -89,8 +89,8 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              background: 'radial-gradient(circle at 30% 30%, #3a85c9, #5da3db 60%)',
-              boxShadow: '0 0 12px 2px rgba(58, 133, 201, 0.15)',
+              background: 'radial-gradient(circle at 30% 30%, #00befa, #7dd3fc 60%)',
+              boxShadow: '0 0 12px 2px rgba(0, 190, 250, 0.15)',
             }}
             animate={{
               x: [0, Math.random() * 120 - 60],
@@ -120,7 +120,7 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="inline-flex"
           >
-            <Icon className="w-20 h-20 mx-auto" style={{ color: '#3a85c9' }} />
+            <Icon className="w-20 h-20 mx-auto" style={{ color: '#00befa' }} />
           </motion.div>
         </motion.div>
 
@@ -189,14 +189,14 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
               }}
               className="w-14 h-14 sm:w-16 sm:h-16 rounded-full cursor-default flex items-center justify-center transition-all"
               style={{
-                border: '2px solid rgba(58, 133, 201, 0.25)',
+                border: '2px solid rgba(0, 190, 250, 0.25)',
                 background: 'rgba(255, 255, 255, 0.7)',
                 backdropFilter: 'blur(8px)',
-                boxShadow: '0 4px 12px rgba(58, 133, 201, 0.08)',
+                boxShadow: '0 4px 12px rgba(0, 190, 250, 0.08)',
               }}
               title={title}
             >
-              <Icon className="w-7 h-7 sm:w-8 sm:h-8" style={{ color: '#3a85c9' }} />
+              <Icon className="w-7 h-7 sm:w-8 sm:h-8" style={{ color: '#00befa' }} />
             </motion.div>
           ))}
         </motion.div>
@@ -215,8 +215,8 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
               className="px-6 sm:px-8 py-3 rounded-full font-semibold transition-all flex items-center gap-2"
               style={{
                 color: 'white',
-                background: 'linear-gradient(90deg, #3a85c9 0%, #5da3db 100%)',
-                boxShadow: '0 10px 28px rgba(58, 133, 201, 0.3)',
+                background: 'linear-gradient(90deg, #00befa 0%, #7dd3fc 100%)',
+                boxShadow: '0 10px 28px rgba(0, 190, 250, 0.3)',
               }}
             >
               {code === 401 ? (
@@ -250,10 +250,10 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
             <button
               className="px-6 sm:px-8 py-3 rounded-full font-semibold transition-all flex items-center gap-2"
               style={{
-                color: '#3a85c9',
+                color: '#00befa',
                 background: 'linear-gradient(90deg, rgba(240, 249, 255, 0.9) 0%, rgba(224, 242, 254, 0.9) 100%)',
-                border: '1px solid rgba(58, 133, 201, 0.2)',
-                boxShadow: '0 2px 8px rgba(58, 133, 201, 0.08)',
+                border: '1px solid rgba(0, 190, 250, 0.2)',
+                boxShadow: '0 2px 8px rgba(0, 190, 250, 0.08)',
               }}
             >
               <LifeBuoy className="w-5 h-5" />
@@ -267,7 +267,7 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
       <motion.div
         className="absolute top-20 left-10 w-20 h-20 rounded-full"
         style={{
-          border: '2px solid rgba(58, 133, 201, 0.2)',
+          border: '2px solid rgba(0, 190, 250, 0.2)',
           background: 'radial-gradient(circle at 60% 40%, rgba(147, 197, 253, 0.25), transparent 70%)',
         }}
         animate={{ rotate: 360, scale: [1, 1.15, 1] }}
@@ -280,7 +280,7 @@ const NotFound = ({ code = 404, message }: NotFoundProps) => {
       <motion.div
         className="absolute bottom-20 right-10 w-16 h-16 rounded-lg"
         style={{
-          background: 'rgba(58, 133, 201, 0.15)',
+          background: 'rgba(0, 190, 250, 0.15)',
         }}
         animate={{ rotate: [0, 180, 360], y: [0, -16, 0] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
